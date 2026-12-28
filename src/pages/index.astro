@@ -1,0 +1,48 @@
+---
+import Universe from '../layouts/Universe.astro'
+import SkyMap from '../components/SkyMap.astro'
+import {icon} from '../utils/ui'
+import {identity,mediaBase} from '../config/site'
+import {allStars} from '../data/story'
+---
+<Universe>
+ <div id="stage">
+  
+  <header>
+    <div class="brand"><img src={mediaBase+'art/marca.svg'} width="45" height="45" alt=""/><span>{identity.traveler} <i>&</i> {identity.sun}</span></div>
+    <nav aria-label="Principal">
+      <button data-go="map" class="current"><Fragment set:html={icon('Orbit')}/>Mapa estelar</button>
+      <button data-go="museum"><Fragment set:html={icon('Images')}/>Museo</button>
+      <button data-go="letter"><Fragment set:html={icon('Mail')}/>Carta final</button>
+    </nav>
+    <button data-go="music" class="round" aria-label="Armonía y sonido" title="Armonía y sonido"><Fragment set:html={icon('Music2')}/></button>
+    <button class="menu" data-go="menu" aria-label="Abrir menú"><Fragment set:html={icon('Menu')}/><span>Menú</span></button>
+  </header>
+  <main>
+   <section class="copy" aria-labelledby="mainTitle">
+    <div class="kicker"><span>✦</span> De {identity.author} para {identity.friend}</div>
+    <h1 id="mainTitle">Nuestro<br/> universo,<br/> <em>{identity.sun}<span aria-hidden="true">✦</span></em></h1>
+    <p style="white-space:pre-line">{identity.subtitle}</p>
+    <div class="actions">
+     <button data-go="intro" class="primary"><Fragment set:html={icon('Play',17)}/>Ver introducción</button>
+     <button data-go="map" class="plain">Explorar<Fragment set:html={icon('ArrowRight',18)}/></button>
+    </div>
+   </section>
+   <SkyMap/>
+  </main>
+  <footer>
+   <button data-go="collection" class="collection"><Fragment set:html={icon('Star',18)}/><b id="count">0</b> / {allStars.length} estrellas</button>
+   <span class="hint"><Fragment set:html={icon('Mouse',16)}/> Arrastra para explorar</span>
+   <div class="tools">
+    <button id="minus" aria-label="Alejar" title="Alejar"><Fragment set:html={icon('Minus')}/></button>
+    <button id="plus" aria-label="Acercar" title="Acercar"><Fragment set:html={icon('Plus')}/></button>
+    <button id="center" aria-label="Centrar mapa" title="Centrar mapa"><Fragment set:html={icon('Focus')}/></button>
+    <button id="mode" aria-label="Cambiar modo de visualización" title="Modo de visualización">2D</button>
+   </div>
+  </footer>
+ </div>
+ <dialog id="scene" aria-labelledby="scene-title"></dialog>
+ <div id="notice" role="status"></div>
+ <noscript>Activa JavaScript para recorrer el mapa y leer las cartas.</noscript>
+ <script>import '../scenes/app'</script>
+</Universe>

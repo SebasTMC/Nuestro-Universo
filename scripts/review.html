@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Revisión privada · Nuestro universo</title>
+<style>
+*{box-sizing:border-box}body{background:#080b1d;color:#fff7df;font:16px/1.5 system-ui;margin:4%}main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}article{background:#141a35;border:1px solid #465c91;border-radius:16px;padding:20px;overflow-wrap:anywhere}img,video{width:100%;height:260px;object-fit:contain}label{display:block;margin:10px 0}input:not([type=checkbox]),select,textarea,button{width:100%;font:inherit;background:#080b1d;border:1px solid #8d87b5;border-radius:8px;padding:6px;color:inherit}button{background:#ffd88a;color:#080b1d;font-weight:bold;padding:12px;cursor:pointer}footer{position:sticky;bottom:0;background:#080b1dee;padding:12px 0}small{display:block}
+</style>
+<h1>Revisión privada</h1>
+<p>Solo marca copias autorizadas para una página pública. Verifica derechos, caras, voces y descripciones. Deja vacíos los datos que desconozcas. El archivo descargado sustituirá la selección completa al aplicar el comando de aprobación.</p>
+<main></main><footer><button id="export">Descargar selección</button></footer>
+<script>
+const {items,approved,chapters,draft=false}=/*DATA*/
+const main=document.querySelector('main'),results=[]
+const key='universo.borrador'
+let saved=[]
+if(draft){
+ document.querySelector('p').textContent='Asigna recuerdos, elige imágenes para la carta o el álbum y prueba el resultado en esta computadora. Los cambios permanecen en este navegador. Ninguna selección autoriza su publicación.'
+ document.querySelector('#export').textContent='Guardar borrador y ver el universo'
+ try{const stored=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(stored))saved=stored}catch{}
+}
+if(!items.length)main.textContent='No hay archivos compatibles para revisar.'
+for(const [i,item] of items.entries()){
+ const known=saved.find(a=>a?.id===item.id)||approved.find(a=>a.id===item.id)||{description:item.description}, card=document.createElement('article')
+ const tag=item.type==='video'?'video':item.type==='photo'?'img':'audio'
+ const label=({music:'Música',voice:'Voz',photo:'Fotografía',video:'Video'})[item.type]+' '+(i+1)
+ const folder=draft?'./':'media/'
+ const view=document.createElement(tag)
+ view.controls=true;view.preload='none';view.loading='lazy';view.src=folder+item.src
+ view.setAttribute('aria-label',label)
+ if(item.thumb&&tag==='video')view.poster=folder+item.thumb
+ const name=document.createElement('small');name.textContent=(draft?label:item.name+' · '+item.id)+(item.width?' · '+item.width+' × '+item.height:'')
+ card.append(view,name);main.append(card)
+ const record={id:item.id}
+ function field(key,label,values){
+  const box=document.createElement('label');box.textContent=label+' '
+  const input=document.createElement(Array.isArray(values)?'select':'input')
+  if(Array.isArray(values)){input.add(new Option('Sin asignar',''));for(const pair of values)input.add(new Option(pair[1],pair[0]))}
+  else input.type=values||'text'
+  input.setAttribute('aria-label',label)
+  input.maxLength=500
+  if(values==='checkbox'){input.checked=key==='approved'?!!known.id:!!known[key]}else input.value=known[key]??''
+  box.append(input);card.append(box)
+  input.oninput=()=>{record[key]=values==='checkbox'?input.checked:values==='number'?Number(input.value):input.value.trim()}
+  input.oninput()
+  return input
+ }
+ if(!draft)field('approved','Autorizo publicar esta copia','checkbox')
+ field('description','Descripción o título')
+ field('order','Orden','number')
+ if(['video','photo'].includes(item.type)){
+  field('date','Fecha confirmada o marcada como aprox.')
+  field('category','Categoría confirmada')
+  const chapter=field('chapter','Constelación',chapters.map(c=>[c.id,c.year+' · '+c.name]))
+  const event=field('event','Recuerdo',chapters.flatMap(c=>c.stars.map(s=>[s.id,s.name])))
+  event.addEventListener('change',()=>{if(event.value){chapter.value=chapters.find(c=>c.stars.some(s=>s.id===event.value)).id;chapter.oninput()}})
+  chapter.addEventListener('change',()=>{event.value='';event.oninput()})
+  if(tag==='img'){field('album','Página del álbum','checkbox');field('final','Carta final','checkbox')}
+ }
+ results.push(record)
+}
+document.querySelector('#export').onclick=()=>{
+ if(draft){
+  try{localStorage.setItem(key,JSON.stringify(results));location.assign('../')}
+  catch{document.querySelector('p').textContent='No se pudo guardar en este navegador. Revisa el almacenamiento local.';window.scrollTo(0,0)}
+  return
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(results.filter(r=>r.approved),null,2)],{type:'application/json'}));a.download='revision.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+</script></html>

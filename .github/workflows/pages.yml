@@ -1,0 +1,46 @@
+name: Publicar Nuestro universo
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Ruta base opcional. Usa / para la raíz o deja en blanco para usar el nombre del repositorio.
+        required: false
+        type: string
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      BASE_PATH: ${{ inputs.base || format('/{0}', github.event.repository.name) }}
+      SITE_URL: https://sebastmc.github.io
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Compilar dist y comprobar la aplicación
+        run: npm test
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

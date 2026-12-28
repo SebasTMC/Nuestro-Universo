@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" stroke="#ffda92" fill="none" stroke-linecap="round">
+<circle cx="30" cy="30" r="10.5" fill="#ffda92"/>
+<circle cx="30" cy="30" r="14" stroke-width=".8"/>
+<path id="ray" d="M30 2v11m0 34v11M2 30h11m34 0h11" stroke-width="1.6"/>
+<g id="rays"><path d="M30 9v4m0 34v4M9 30h4m34 0h4" transform="rotate(15 30 30)"/><path d="M30 7v6m0 34v6M7 30h6m34 0h6" transform="rotate(30 30 30)"/></g>
+<use href="#rays" transform="rotate(45 30 30)"/>
+<use href="#ray" transform="rotate(45 30 30) scale(.9) translate(3.35 3.35)"/>
+</svg>
