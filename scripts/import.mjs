@@ -7,14 +7,28 @@ import { promisify } from 'node:util'
 import sharp from 'sharp'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import ffprobe from '@ffprobe-installer/ffprobe'
-import { local, cache, category, images, audio, videos, previewItems, save, safeEntry } from './paths.mjs'
+import {
+  local,
+  cache,
+  category,
+  images,
+  audio,
+  videos,
+  previewItems,
+  save,
+  safeEntry,
+  target,
+  json,
+} from './paths.mjs'
 const run = promisify(execFile)
 const root = resolve(process.argv[2] || process.env.UNIVERSO_SOURCE || '.')
+const photosOnly = basename(root).toUpperCase() === 'FOTOS'
 if (root === local || root.startsWith(local + '\\') || root.startsWith(local + '/'))
   throw Error('Separa los originales del caché.')
 await mkdir(cache, { recursive: true })
 const report = { missing: [], ignored: [], incompatible: [], duplicates: [], errors: [], items: [] }
 const seen = new Map()
+const added = new Map()
 const digest = (d) => createHash('sha256').update(d).digest('hex').slice(0, 20)
 async function fileHash(file) {
   const hash = createHash('sha256')
@@ -122,6 +136,10 @@ async function processFile(file, folder) {
           .toBuffer({ resolveWithObject: true })
       : null
   const id = data ? digest(data.data) : await fileHash(file)
+  if (data) {
+    const { birthtimeMs, mtimeMs } = await stat(file)
+    added.set(id, Math.min(added.get(id) ?? Infinity, birthtimeMs || mtimeMs))
+  }
   if (seen.has(id)) {
     report.duplicates.push([name, seen.get(id)])
     return
@@ -158,8 +176,8 @@ async function inspect(file, folder) {
     report.errors.push({ name: relative(root, file), reason: e.message.slice(0, 200) })
   }
 }
-for (const folder of Object.keys(category)) {
-  const path = join(root, folder)
+for (const folder of photosOnly ? ['FOTOS'] : Object.keys(category)) {
+  const path = photosOnly ? root : join(root, folder)
   if (!(await stat(path).catch(() => null))?.isDirectory()) {
     report.missing.push(folder)
     continue
@@ -167,12 +185,20 @@ for (const folder of Object.keys(category)) {
   for await (const file of walk(path)) await inspect(file, folder)
 }
 // The supplied track lives beside FOTOS. Do not crawl source, dependencies or build output.
-const names = (await readdir(root, { withFileTypes: true }).catch(() => []))
+const names = (photosOnly ? [] : await readdir(root, { withFileTypes: true }).catch(() => []))
   .filter((entry) => entry.isFile() && audio.test(entry.name))
   .map((entry) => entry.name)
   .sort()
 for (const name of names) await inspect(join(root, name), 'MUSICA')
-report.items.sort((a, b) => a.id.localeCompare(b.id, 'en'))
+// Keep the published sequence. Creation times only order new photos and stay on this machine.
+const published = await json(join(target, 'manifest.json'))
+const positions = new Map(published.map(({ id }, i) => [id, i]))
+report.items.sort(
+  (a, b) =>
+    (positions.get(a.id) ?? Infinity) - (positions.get(b.id) ?? Infinity) ||
+    (added.get(a.id) ?? Infinity) - (added.get(b.id) ?? Infinity) ||
+    a.id.localeCompare(b.id, 'en'),
+)
 await save(join(local, 'report.json'), report)
 await save(join(cache, 'manifest.json'), previewItems(report.items).map(safeEntry))
 console.log(Object.fromEntries(Object.entries(report).map(([k, v]) => [k, v.length])))

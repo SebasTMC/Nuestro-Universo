@@ -4,6 +4,12 @@
 
 El importador busca en la raíz del proyecto abierto, donde se encuentra `FOTOS`. Puedes elegir otra carpeta con `npm run import:media -- "D:\Mi carpeta"` o con la variable `UNIVERSO_SOURCE`. Se recorren las subcarpetas sin seguir enlaces simbólicos.
 
+Para revisar solo fotos puedes pasar la carpeta `FOTOS` directamente. El importador conserva el orden de las fotos publicadas y coloca las nuevas al final según la hora de creación del archivo. Si hay varias copias idénticas, usa la hora más antigua. El editor permite corregir el orden antes de publicar. Las horas de los archivos nunca se usan como pies de foto.
+
+```powershell
+npm.cmd run import:media -- "$HOME\Desktop\UNIVERSO DANNA\FOTOS"
+```
+
 | Subcarpeta | Contenido |
 | --- | --- |
 | FOTOS | JPEG, PNG, WebP, AVIF, TIFF, GIF y HEIF/HEIC si el códec instalado lo admite |
@@ -16,7 +22,7 @@ Se reconocen MP3, AAC, M4A, Opus, OGG, FLAC, WAV y WebM para sonido. Una extensi
 
 ## 2. Ensaya las asignaciones en privado
 
-Con `npm run dev` activo, abre [el editor de borradores](http://127.0.0.1:4321/Nuestro-Universo/_local/revision.html). Selecciona las fotos de la carta, del álbum y la de graduación si la identificas. Pulsa **Guardar borrador y ver el universo**. Las asignaciones quedan en `universo.borrador` en ese navegador y origen. La selección no modifica los originales ni el manifiesto de distribución. Puedes volver a editar esas asignaciones todas las veces que quieras.
+Con `npm run dev` activo, abre [el editor de borradores](http://127.0.0.1:4321/Nuestro-Universo/_local/revision.html). Escribe los pies de foto y selecciona las fotos de la carta y la de graduación si la identificas. Pulsa **Guardar borrador y ver el universo**. Las asignaciones quedan en `universo.borrador` en ese navegador y origen. La selección no modifica los originales ni el manifiesto de distribución. Puedes volver a editar esas asignaciones todas las veces que quieras.
 
 ## 3. Prepara una selección para publicar solo cuando decidas autorizarla
 
@@ -25,7 +31,7 @@ La selección pública se prepara por separado. El borrador del navegador no con
 1. Ejecuta `npm run import:media`. No modifica los originales. Lee `.local/report.json` para ver ausencias, errores, duplicados, nombres no aptos para URL, tamaño y orientación. Los nombres de archivo quedan dentro del informe y la página privada.
 2. Abre `.local/revision.html` en el navegador. Se puede regenerar con `npm run review`. Incluye también los videos y audios disponibles para revisión. La selección previa se recupera del manifiesto público al regenerar esta página.
 3. Marca las copias que se puedan hacer públicas. Verifica rostros, ubicaciones visibles, voces y derechos. Usa la descripción como pie y alternativa textual. Selecciona la constelación o el recuerdo confirmado. La fecha es texto libre. Si solo existe una estimación, escribe por ejemplo «Aprox. 2025». Si la desconoces, deja el campo vacío. No se infieren fechas por el nombre del archivo, su EXIF o su apariencia.
-4. Para la graduación elige el recuerdo **Mi graduación** en la foto identificada. Se asignará a Infinito. Puedes marcar fotos para el álbum o la carta final y establecer su orden con números. Describe expresamente las páginas del álbum físico que decidas incluir. Si no seleccionas ninguna para el libro, se usan las fotos disponibles como una colección sin atribuirles fechas. Sin fotos, el álbum tiene páginas ilustradas con recuerdos confirmados.
+4. Para la graduación elige el recuerdo **Mi graduación** en la foto identificada. Se asignará a Infinito. Puedes marcar fotos para la carta final y establecer su orden con números. Comprueba los números en el [mosaico local](http://127.0.0.1:4321/Nuestro-Universo/#mosaico).
 5. Descarga la selección como `revision.json`. **El archivo representa la selección completa**. Para reemplazar las copias publicables ejecuta
 
 ```powershell

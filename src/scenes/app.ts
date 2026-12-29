@@ -4,7 +4,7 @@ import { btn, icon, esc, get, reduced, routes } from '../utils/ui'
 import { content, dialog, ready, visuals, type Cleanup } from '../utils/runtime'
 import { initMap } from './map'
 import { chapter, collection, count, observatory, refuge, charms } from './personal'
-import { album, emptyMuseum, gallery } from './memories'
+import { emptyMuseum, gallery } from './memories'
 import { introduction, finale, harmony } from './cinema'
 
 const sky = initMap()
@@ -93,8 +93,6 @@ function go(route: string, back = false) {
         return menu(id === 'map')
       case 'museum':
         return visuals().length ? gallery(arg, filter) : emptyMuseum()
-      case 'album':
-        return album()
       case 'collection':
         return collection()
       case 'observatory':
@@ -111,7 +109,7 @@ function go(route: string, back = false) {
         return finale(go)
     }
   }
-  if (c || ['museum', 'album', 'letter', 'music'].includes(id)) {
+  if (c || ['museum', 'letter', 'music'].includes(id)) {
     content().textContent = 'Abriendo…'
     ready.then(() => {
       if (current === sequence) dispose = render()
@@ -122,6 +120,11 @@ document.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-go]')
   if (b?.dataset.go) go(b.dataset.go)
 })
+function openMosaic() {
+  if (location.hash === '#mosaico') go('museum/mosaico')
+}
+window.addEventListener('hashchange', openMosaic)
+openMosaic()
 dialog.oncancel = (e) => {
   e.preventDefault()
   close()

@@ -153,6 +153,8 @@ test('el mapa de portada ofrece los cinco años y todos los destinos en móvil y
   const destinations = await page
     .locator('#scene .links button')
     .evaluateAll((buttons) => buttons.map((b) => b.getAttribute('data-go')))
+  expect(destinations).not.toContain('album')
+  await expect(page.locator('[data-go=album]')).toHaveCount(0)
   await close(page)
   for (const [width, height] of [
     [320, 660],
@@ -219,13 +221,12 @@ test('observatorio, cápsulas, pulsera y libros', async ({ page }) => {
   await page.locator('.shelf summary').first().click()
   await expect(page.locator('details[open] p')).toBeVisible()
 })
-test('sin medios, sin controles vacíos y con libro accesible', async ({ page }) => {
+test('sin medios, Recuerdos ofrece volver al mapa estelar', async ({ page }) => {
   await page.route('**/*/manifest.json', (r) => r.fulfill({ json: [] }))
   await page.goto('./')
   await open(page, 'museum')
-  await page.locator('#content [data-go=album]').click()
-  await page.locator('#reading').click()
-  await expect(page.locator('.book')).toHaveCount(5)
+  await page.locator('#content [data-go=map]').click()
+  await expect(page.locator('#scene-title')).toHaveText('Mapa estelar')
   await close(page)
   await open(page, 'music')
   await expect(page.locator('#player')).toContainText('silencio')
@@ -234,7 +235,7 @@ test('sin medios, sin controles vacíos y con libro accesible', async ({ page })
   await expect(page.locator('#voice')).toHaveCount(0)
   await expect(page.locator('#line')).toContainText('Dannita')
 })
-test('Recuerdos y el álbum cargan las fotos y miniaturas de la distribución estática', async ({
+test('Recuerdos muestra cada foto con su pie, en orden y sin fechas de relleno', async ({
   page,
   baseURL,
 }) => {
@@ -249,10 +250,16 @@ test('Recuerdos y el álbum cargan las fotos y miniaturas de la distribución es
   const frames = published.filter((m) => m.type === 'photo' || m.type === 'video')
   const photos = frames.filter((m) => m.type === 'photo')
   expect(photos.length).toBeGreaterThan(0)
+  await expect(page.locator('[data-go=album]')).toHaveCount(0)
   for (const item of frames) {
     if (item.type === 'photo') {
       await expect(page.locator('.front img')).toHaveAttribute('src', base + 'media/' + item.src)
       await page.locator('.front img').evaluate((img: HTMLImageElement) => img.decode())
+      if (item.description) {
+        await expect(page.locator('.front img')).toHaveAttribute('alt', item.description)
+        await expect(page.locator('#exhibit .caption')).toContainText(item.description)
+      }
+      await expect(page.locator('#exhibit .caption')).not.toContainText(/Sin fecha|·\s*$/)
     }
     await page.locator('#next').click()
   }
@@ -267,10 +274,29 @@ test('Recuerdos y el álbum cargan las fotos y miniaturas de la distribución es
       }),
     ),
   )
-  await page.locator('#content [data-go=album]').click()
-  await page.locator('#reading').click()
-  await expect(page.locator('.book img')).toHaveCount(photos.filter((m) => m.album).length || photos.length)
+  await expect(page.locator('.photo-number')).toHaveText(frames.map((_, i) => String(i + 1)))
+  await page.locator('.collage button').last().click()
+  await expect(page.locator('#exhibit .bar')).toContainText(`Recuerdo ${frames.length} / ${frames.length}`)
   expect(urls.some((url) => url.includes('/_local/'))).toBe(false)
+})
+
+test('el enlace al mosaico abre las fotos numeradas en móvil', async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 320, height: 660 })
+  await page.goto(baseURL!.replace('4392', '4393') + '#mosaico')
+  await expect(page.locator('.photo-number').first()).toHaveText('1')
+  await page.locator('.collage button').first().click()
+  await expect(page.locator('#exhibit .bar')).toContainText('Recuerdo 1 /')
+  await expect(page.locator('.caption')).not.toContainText(/Sin fecha|·\s*$/)
+  expect(await page.locator('dialog').evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(1)
+})
+
+test('Infinito conserva el regalo físico y enlaza con Recuerdos', async ({ page }) => {
+  await page.goto('./')
+  await page.locator('#atlas [data-go=infinito]').click()
+  await page.locator('[data-star=album]').click()
+  await expect(page.locator('.memory')).toContainText('Te regalé un álbum')
+  await page.locator('.memory [data-go=museum]').click()
+  await expect(page.locator('#scene-title')).toHaveText('Recuerdos')
 })
 
 test('medios privados disponibles en desarrollo sin asociar fechas', async ({ page, request, baseURL }) => {
@@ -291,7 +317,7 @@ test('medios privados disponibles en desarrollo sin asociar fechas', async ({ pa
   const frames = [...published, ...list].filter((m) => m.type === 'photo' || m.type === 'video')
   await expect(page.locator('.collage button')).toHaveCount(new Set(frames.map((m) => m.id)).size)
 })
-test('archivos sintéticos, graduación, video, voz, volumen y álbum', async ({ page }) => {
+test('archivos sintéticos, graduación, video, voz y volumen', async ({ page }) => {
   await fixtures(page)
   await page.goto('./')
   await page.locator('.c2').click()
@@ -303,9 +329,7 @@ test('archivos sintéticos, graduación, video, voz, volumen y álbum', async ({
   await page.locator('#next').click()
   await expect(page.locator('video')).toBeVisible()
   await page.locator('video').evaluate((v: HTMLVideoElement) => v.play())
-  await page.locator('#content [data-go=album]').click()
-  await page.locator('#reading').click()
-  await expect(page.locator('.book')).toHaveCount(1)
+  await expect(page.locator('#exhibit .caption')).not.toContainText(/Sin fecha|·\s*$/)
   await close(page)
   await open(page, 'music')
   await page.locator('#play').click()
@@ -375,7 +399,7 @@ test('navegación compacta y cápsulas sin desbordamiento a 320 px', async ({ pa
     'aurora',
     'infinito',
     'evolucion',
-    'album',
+    'museum',
     'observatory',
     'refuge',
     'horizonte',
@@ -412,7 +436,7 @@ test('edición en el navegador sin autorizar la publicación ni alterar el manif
   const published = JSON.parse(original).some((item: { src: string }) => item.src === resource)
   await photo.getByLabel('Recuerdo', { exact: true }).selectOption('graduacion')
   await photo.getByLabel('Carta final').check()
-  await photo.getByLabel('Página del álbum').check()
+  await expect(photo.getByLabel('Página del álbum')).toHaveCount(0)
   await page.getByRole('button', { name: 'Guardar borrador y ver el universo' }).click()
   await page.waitForURL(baseURL!)
   await page.locator('.c2').click()

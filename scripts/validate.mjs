@@ -25,7 +25,7 @@ export function checkList(items) {
         'Revisa la asignación de ' + item.id,
       )
     }
-    if (item.final || item.album) assert(item.type === 'photo')
+    if (item.final) assert(item.type === 'photo')
     if (item.order != null) assert(Number.isFinite(item.order))
   }
 }

@@ -1,20 +1,16 @@
 import { gsap } from 'gsap'
 import { chapters, allStars } from '../data/story'
 import { art } from '../config/site'
-import { announce, content, dialog, touch, url, visuals, type Media } from '../utils/runtime'
+import { announce, content, touch, url, visuals, type Media } from '../utils/runtime'
 import { btn, esc, get, icon, reduced } from '../utils/ui'
 const date = (m: Media) =>
   m.date ||
   allStars.find((s) => s.id === m.event)?.date ||
-  chapters.find((c) => c.id === m.chapter)?.year ||
-  'Sin fecha registrada'
+  chapters.find((c) => c.id === m.chapter)?.year
 export const caption = (m: Media) =>
   m.description || allStars.find((s) => s.id === m.event)?.name || m.category || 'Un recuerdo nuestro'
 export const picture = (m: Media, small = false) =>
   `<img ${small ? 'loading="lazy"' : ''} decoding="async" src="${url(m, small)}" alt="${esc(caption(m))}"/>`
-function illustration(index: number) {
-  return `<div class="souvenir" aria-hidden="true"><img src="${art(['tovi', 'sol', 'cielo'][index % 3])}" alt=""></div>`
-}
 export function gallery(selected = '', filter = '') {
   const main = content()
   let list = visuals(),
@@ -23,7 +19,7 @@ export function gallery(selected = '', filter = '') {
       list.findIndex((m) => m.id === selected),
     ),
     slide = 0,
-    grid = false,
+    grid = selected === 'mosaico',
     zoom = false
   let category = '',
     chapter = filter
@@ -44,7 +40,6 @@ export function gallery(selected = '', filter = '') {
   }
   ${visuals().some((m) => m.category) ? '<select id="cat" aria-label="Categoría"><option value="">Todas las categorías</option>' + options(visuals().map((m) => m.category || '')) + '</select>' : ''}
   <button class="pill" id="grid">${icon('Images')} Mosaico</button><button class="pill" id="slide">${icon('Play', 16)} Presentación</button>
-  <button class="pill" data-go="album">${icon('BookOpen')} Álbum</button>
  </div><div id="exhibit"></div>`
   const root = get('#exhibit'),
     show = get('#slide'),
@@ -69,7 +64,10 @@ export function gallery(selected = '', filter = '') {
       return
     }
     const thumb = (item: Media, i: number, side = '') =>
-      `<button class="photo ${side}" data-index="${i}" aria-label="Ver recuerdo ${i + 1}">${picture(item, true)}${item.type === 'video' ? icon('Film') : ''}</button>`
+      `<button class="photo ${side}" data-index="${i}" aria-label="Ver recuerdo ${i + 1}${item.description ? ' · ' + esc(item.description) : ''}">
+        ${picture(item, true)}${item.type === 'video' ? icon('Film') : ''}
+        ${grid ? `<span class="photo-number" aria-hidden="true">${i + 1}</span>` : ''}
+      </button>`
     if (grid) {
       root.innerHTML = '<div class="collage">' + list.map((item, i) => thumb(item, i)).join('') + '</div>'
       return
@@ -85,8 +83,8 @@ export function gallery(selected = '', filter = '') {
    }
    ${list.length > 2 ? thumb(list[right], right, 'right') : ''}
   </div>
-  <div class="bar center">${btn('ChevronLeft', 'Anterior', 'id="prev"')}<span>${index + 1} / ${list.length}</span>${btn('ChevronRight', 'Siguiente', 'id="next"')}</div>
-  <p class="caption">${esc(caption(m))} · ${esc(date(m))}</p>
+  <div class="bar center">${btn('ChevronLeft', 'Anterior', 'id="prev"')}<span>Recuerdo ${index + 1} / ${list.length}</span>${btn('ChevronRight', 'Siguiente', 'id="next"')}</div>
+  <p class="caption">${esc([caption(m), date(m)].filter(Boolean).join(' · '))}</p>
   ${m.chapter ? `<button class="plain" data-go="${m.chapter}/${m.event || ''}">Volver a ${chapters.find((c) => c.id === m.chapter)?.name} ${icon('ArrowRight')}</button>` : ''}`
     const video = get<HTMLVideoElement>('video', root)
     if (video) video.onplay = stop
@@ -183,64 +181,5 @@ export function gallery(selected = '', filter = '') {
   return stop
 }
 export function emptyMuseum() {
-  content().innerHTML = `<div class="empty"><img src="${art('tovi')}" alt=""><p>Las fotos se guardan en privado por ahora. Dejé nuestras historias en las páginas del álbum.</p><button data-go="album" class="primary">Abrir el álbum ${icon('BookOpen')}</button></div>`
-}
-export function album() {
-  const pictures = visuals().filter((m) => m.type === 'photo')
-  const pages = pictures.some((m) => m.album) ? pictures.filter((m) => m.album) : pictures
-  const fallback = allStars.filter((s) =>
-    ['guias', 'tepeyac', 'graduacion', 'album', 'helado'].includes(s.id),
-  )
-  const length = pages.length || fallback.length
-  const main = content()
-  let index = 0,
-    reading = false
-  const page = (i: number) => {
-    const m = pages[i]
-    const s = m ? allStars.find((s) => s.id === m.event) : fallback[i]
-    const year = m ? date(m) : s?.date || chapters.find((c) => c.stars.includes(s!))?.year
-    return `<article class="book">
-   ${m ? `<button class="print" data-go="museum/${m.id}">${picture(m, reading)}</button>` : illustration(i)}
-   <div><small>${esc(year)}</small><h3>${esc(m ? caption(m) : s?.name)}</h3>
-    <p>${esc(s?.text || 'Un pedacito de nuestra historia que quise guardar en estas páginas, Dannita.')}</p>
-    <span>${i + 1} / ${length}</span></div></article>`
-  }
-  function show(d = 0) {
-    main.innerHTML = `<p class="caption">Inspirado en el álbum que te regalé en diciembre de 2025.</p>
-   <div id="pages">${reading ? Array.from({ length }, (_, i) => page(i)).join('') : page(index)}</div>
-   <div class="bar center">${reading ? '' : btn('ChevronLeft', 'Página anterior', 'id="prev"')}
-<button id="reading" class="pill">${icon('BookOpen')}${reading ? 'Volver al libro' : 'Lectura continua'}</button>${reading ? '' : btn('ChevronRight', 'Página siguiente', 'id="next"')}</div>`
-    if (!reading && d && !reduced())
-      gsap.from('.book', {
-        transformPerspective: 1300,
-        rotationY: d * 65,
-        transformOrigin: d === 1 ? 'left' : 'right',
-        duration: 0.58,
-        ease: 'power2.out',
-        opacity: 0.25,
-      })
-  }
-  function move(d: number) {
-    if (reading) return
-    index = (index + d + length) % length
-    show(d)
-    get(d > 0 ? '#next' : '#prev').focus({ preventScroll: true })
-    announce('Página ' + (index + 1))
-  }
-  main.onclick = (e) => {
-    const b = (e.target as Element).closest('button')
-    if (!b) return
-    if (b.id === 'reading') {
-      reading = !reading
-      show()
-      dialog.scrollTop = 0
-      get('h2').focus({ preventScroll: true })
-    }
-    if (b.id === 'prev' || b.id === 'next') move(b.id === 'prev' ? -1 : 1)
-  }
-  main.onkeydown = (e) => {
-    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) move(e.key === 'ArrowLeft' ? -1 : 1)
-  }
-  touch(main, move)
-  show()
+  content().innerHTML = `<div class="empty"><img src="${art('tovi')}" alt=""><p>Las fotos no están disponibles por ahora. Puedes volver a nuestras historias en el mapa estelar.</p><button data-go="map" class="primary">Ver mapa estelar ${icon('Orbit')}</button></div>`
 }

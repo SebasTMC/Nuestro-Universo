@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { mkdir, writeFile, readFile, copyFile, mkdtemp, readdir, stat } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
+import { setTimeout as wait } from 'node:timers/promises'
 import sharp from 'sharp'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import ffprobe from '@ffprobe-installer/ffprobe'
@@ -76,7 +77,7 @@ test('Carpetas vacías, errores, GPS, orientación, duplicados, aprobación y me
       items.map(({ id, type }) => ({
         id,
         approved: true,
-        ...(type === 'photo' ? { chapter: 'infinito', event: 'graduacion', album: true, final: true } : {}),
+        ...(type === 'photo' ? { chapter: 'infinito', event: 'graduacion', final: true } : {}),
       })),
     ),
   )
@@ -100,6 +101,47 @@ test('Carpetas vacías, errores, GPS, orientación, duplicados, aprobación y me
   const dir = resolve('.local/test-fixtures')
   await mkdir(dir, { recursive: true })
   for (const name of await readdir(target)) await copyFile(join(target, name), join(dir, name))
+})
+test('FOTOS conserva el orden publicado y añade las nuevas por creación, sin repetir copias', async () => {
+  const work = await mkdtemp(join(tmpdir(), 'recuerdos-'))
+  const folder = join(work, 'FOTOS')
+  const local = join(work, '.local')
+  const target = join(work, 'public/media')
+  await mkdir(folder)
+  await mkdir(target, { recursive: true })
+  await writeFile(join(target, 'manifest.json'), '[]')
+  const run = (script, ...args) =>
+    execFileSync(process.execPath, [resolve('scripts/' + script + '.mjs'), ...args], {
+      cwd: work,
+      env: { ...process.env, UNIVERSO_LOCAL: local },
+      windowsHide: true,
+    })
+  const photo = async (name, width) => {
+    await sharp({ create: { width, height: 48, channels: 3, background: '#ffd88a' } })
+      .jpeg()
+      .toFile(join(folder, name))
+    await wait(30)
+  }
+  await photo('z.jpg', 100)
+  await photo('b.jpg', 110)
+  await photo('a.jpg', 120)
+  await copyFile(join(folder, 'z.jpg'), join(folder, '0.jpg'))
+  run('import', folder)
+  const manifest = join(local, 'media/manifest.json')
+  const list = await json(manifest)
+  assert.deepEqual(
+    list.map((m) => m.width),
+    [100, 110, 120],
+  )
+  const review = join(local, 'revision.json')
+  await writeFile(review, JSON.stringify([list[1], list[0]].map(({ id }) => ({ id, approved: true }))))
+  run('approve', review)
+  await photo('nueva.jpg', 130)
+  run('import', folder)
+  assert.deepEqual(
+    (await json(manifest)).map((m) => m.width),
+    [110, 100, 120, 130],
+  )
 })
 test('Se rechazan rutas privadas y asociaciones contradictorias', () => {
   assert.throws(() => checkList([{ id: 'abc', src: '../foto.jpg', type: 'photo' }]))

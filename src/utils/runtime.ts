@@ -11,7 +11,6 @@ export type Media = {
   description?: string
   date?: string
   category?: string
-  album?: boolean
   final?: boolean
   order?: number
   private?: boolean
@@ -48,7 +47,6 @@ export const ready = Promise.all([load('media'), import.meta.env.DEV ? load('_lo
         for (const key of ['date', 'category', 'description'] as const) {
           if (typeof row[key] === 'string') item[key] = row[key].slice(0, 500)
         }
-        item.album = row.album === true
         item.final = row.final === true
         if (Number.isFinite(row.order)) item.order = row.order
       }

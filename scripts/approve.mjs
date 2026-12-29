@@ -14,7 +14,7 @@ const approved = selection
     if (!found || row.approved !== true) throw Error('Falta autorización o archivo. Revisa ' + row.id)
     return safeEntry({ ...row, ...found, description: row.description || found.description })
   })
-  .sort((a, b) => (a.order || 0) - (b.order || 0) || a.id.localeCompare(b.id, 'en'))
+  .sort((a, b) => (a.order || Infinity) - (b.order || Infinity))
 checkList(approved)
 const stage = await mkdtemp(join(local, 'approved-'))
 for (const name of approved.flatMap(filesFor)) await copyFile(join(cache, name), join(stage, name))

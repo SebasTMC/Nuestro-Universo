@@ -41,7 +41,7 @@ export function chapter(c: Chapter, selected: string) {
    ${s.quote ? `<blockquote>“${s.quote}”</blockquote>` : ''}
    ${images.length ? `<div class="eventphotos">${images.map((m) => `<button data-go="museum/${m.id}">${picture(m, true)}</button>`).join('')}</div>` : ''}
    <p>${s.text}</p>
-   ${s.id === 'album' ? '<button class="plain" data-go="album">Abrir el álbum →</button>' : s.id === 'conciertos' ? '<button data-go="music" class="plain">Visitar Armonía →</button>' : s.id === 'regalos' ? '<button class="plain" data-go="treasures">Ver la pulsera →</button>' : ''}`
+   ${s.id === 'album' ? '<button class="plain" data-go="museum">Ver Recuerdos →</button>' : s.id === 'conciertos' ? '<button data-go="music" class="plain">Visitar Armonía →</button>' : s.id === 'regalos' ? '<button class="plain" data-go="treasures">Ver la pulsera →</button>' : ''}`
     if (!reduced()) {
       gsap.from(story, { opacity: 0.35, y: 8, duration: 0.43 })
       if (nickname) gsap.from('.duo img', { scale: 0.4, stagger: 0.25, duration: 1.2, ease: 'power2.out' })

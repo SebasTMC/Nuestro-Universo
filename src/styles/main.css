@@ -479,7 +479,7 @@ footer {
 }
 .sky-links {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   flex: 1;
   max-width: 900px;
   border-top: 1px solid var(--line);
@@ -731,8 +731,14 @@ footer {
 }
 @media (max-width: 760px) {
   .sky-links {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     row-gap: 14px;
+  }
+  .sky-links button {
+    grid-column: span 2;
+  }
+  .sky-links button:nth-child(5) {
+    grid-column: 2 / span 2;
   }
 }
 @media (max-width: 580px) {

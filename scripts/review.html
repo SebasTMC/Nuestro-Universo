@@ -12,7 +12,7 @@ const main=document.querySelector('main'),results=[]
 const key='universo.borrador'
 let saved=[]
 if(draft){
- document.querySelector('p').textContent='Asigna recuerdos, elige imágenes para la carta o el álbum y prueba el resultado en esta computadora. Los cambios permanecen en este navegador. Ninguna selección autoriza su publicación.'
+ document.querySelector('p').textContent='Asigna recuerdos, escribe los pies de foto y elige imágenes para la carta. Los cambios permanecen en este navegador. Ninguna selección autoriza su publicación.'
  document.querySelector('#export').textContent='Guardar borrador y ver el universo'
  try{const stored=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(stored))saved=stored}catch{}
 }
@@ -36,7 +36,7 @@ for(const [i,item] of items.entries()){
   else input.type=values||'text'
   input.setAttribute('aria-label',label)
   input.maxLength=500
-  if(values==='checkbox'){input.checked=key==='approved'?!!known.id:!!known[key]}else input.value=known[key]??''
+  if(values==='checkbox'){input.checked=key==='approved'?!!known.id:!!known[key]}else input.value=known[key]??(key==='order'?i+1:'')
   box.append(input);card.append(box)
   input.oninput=()=>{record[key]=values==='checkbox'?input.checked:values==='number'?Number(input.value):input.value.trim()}
   input.oninput()
@@ -52,7 +52,7 @@ for(const [i,item] of items.entries()){
   const event=field('event','Recuerdo',chapters.flatMap(c=>c.stars.map(s=>[s.id,s.name])))
   event.addEventListener('change',()=>{if(event.value){chapter.value=chapters.find(c=>c.stars.some(s=>s.id===event.value)).id;chapter.oninput()}})
   chapter.addEventListener('change',()=>{event.value='';event.oninput()})
-  if(tag==='img'){field('album','Página del álbum','checkbox');field('final','Carta final','checkbox')}
+  if(tag==='img')field('final','Carta final','checkbox')
  }
  results.push(record)
 }

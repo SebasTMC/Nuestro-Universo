@@ -28,7 +28,6 @@ export const publicKeys = [
   'event',
   'description',
   'category',
-  'album',
   'final',
   'order',
 ]

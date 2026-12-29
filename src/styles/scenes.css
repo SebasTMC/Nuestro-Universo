@@ -102,8 +102,7 @@ figcaption,
 #live:not(:empty) {
   margin-top: 14px;
 }
-[data-scene='museum'] #live,
-[data-scene='album'] #live {
+[data-scene='museum'] #live {
   position: absolute;
   clip-path: inset(50%);
 }
@@ -156,6 +155,9 @@ figcaption,
 }
 .links {
   grid-template-columns: repeat(2, 1fr);
+}
+.links button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .links button,
 .letters details,
@@ -559,6 +561,13 @@ textarea {
   margin: 20px auto;
   overflow-wrap: anywhere;
 }
+#exhibit .caption {
+  max-width: 640px;
+  margin: 14px auto 0;
+  font: 500 clamp(21px, 2.1vw, 27px)/1.3 var(--serif);
+  color: var(--cream);
+  text-wrap: balance;
+}
 .carousel {
   height: clamp(270px, 44vh, 580px);
   position: relative;
@@ -584,7 +593,6 @@ textarea {
   border-radius: 50%;
 }
 .photo img,
-.print img,
 .carousel video {
   display: block;
   max-height: 100%;
@@ -656,8 +664,7 @@ textarea {
   opacity: 1;
   scale: 1.04;
 }
-.carousel :is(.left, .right) img,
-.collage img {
+.carousel :is(.left, .right) img {
   object-fit: cover;
   width: 100%;
   height: 100%;
@@ -674,14 +681,37 @@ textarea {
 .collage {
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  grid-auto-rows: 200px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .collage button {
   border-radius: 14px;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background: #0d1229;
+  border: 1px solid var(--line);
 }
-.collage button:nth-child(5n + 1) {
-  grid-row: span 2;
+.collage button:hover {
+  border-color: var(--gold);
+}
+.collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.photo-number {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  min-width: 30px;
+  padding: 2px 7px;
+  border-radius: 18px;
+  border: 1px solid #ffd88a88;
+  background: #080b1ded;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 .empty {
   display: grid;
@@ -692,45 +722,6 @@ textarea {
 }
 .empty img {
   width: 150px;
-}
-#pages {
-  margin: 20px auto;
-}
-.book {
-  background: linear-gradient(90deg, #f3e5c9 0, #fff7df 46%, #ddc8a5 49.95%, #f8ecd4 51%, #fff7e5);
-  color: #322539;
-  border: 6px double #b4945c;
-  border-radius: 16px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  min-height: 390px;
-  margin: 25px auto;
-  padding: 35px;
-  gap: 8%;
-  box-shadow: 0 12px 40px #05071388;
-}
-.book .print,
-.souvenir {
-  rotate: -3deg;
-  border: 10px solid #fffdf3;
-  box-shadow: 1px 5px 16px #452e2444;
-  background: var(--space);
-  max-width: 100%;
-  overflow: hidden;
-}
-.book img {
-  max-width: 100%;
-  max-height: 44vh;
-  object-fit: contain;
-}
-.book span {
-  margin: 18px auto 0;
-  display: block;
-  font: 24px var(--script);
-}
-.book h3 {
-  overflow-wrap: anywhere;
 }
 .planet {
   width: 150px;
@@ -1045,29 +1036,20 @@ input[type='range'] {
     min-height: 44px;
   }
   .collage {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 150px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .carousel {
     height: 39svh;
   }
+  .carousel:before {
+    width: 94%;
+    height: min(75%, 60vw);
+    top: 62.5%;
+    translate: 0 -50%;
+  }
   .carousel .front,
   .carousel video {
     max-width: 85%;
-  }
-  .book {
-    background: #fff7df;
-    grid-template-columns: 1fr;
-    padding: 22px;
-    gap: 24px;
-  }
-  .book img {
-    max-height: 36vh;
-  }
-  .book .print,
-  .souvenir {
-    max-width: 94%;
-    margin: auto;
   }
   .bracelet button {
     width: 44px;
