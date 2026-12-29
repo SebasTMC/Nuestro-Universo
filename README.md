@@ -28,15 +28,16 @@ Abre [la vista de desarrollo](http://127.0.0.1:4321/Nuestro-Universo/). Toca el 
 
 ## Qué incluye
 
-- Una introducción opcional de 104 segundos y cuatro constelaciones históricas con recuerdos interactivos.
-- Mnemosine con galería orbital, mosaico, filtros, presentación y libro animado con lectura continua.
+- Una introducción opcional de 104 segundos, cuatro constelaciones históricas y Horizonte 2027. La portada da acceso directo a los ocho destinos del mapa.
+- Recuerdos con galería orbital, mosaico, filtros, presentación y libro animado con lectura continua.
 - Armonía, pulsera, biblioteca, observatorio de 993 estrellas, siete cartas y colección local.
+- El Observatorio cuenta los días desde el primer mensaje guardado, el 18 de diciembre de 2023. El contador cambia a medianoche en Ciudad de México. Toca la fecha para volver al saludo en Génesis.
 - Despedida con lectura manual, secuencia temporizada y voz opcional. Horizonte reúne los deseos para 2027 y permite guardar, editar, eliminar y exportar deseos personales.
 - Modo WebGL con calidad adaptativa y alternativa completa en 2D. Las imágenes, tipografías y módulos de la aplicación se sirven desde el mismo sitio.
 
 ## Privacidad y medios
 
-**Desarrollo** combina las copias aprobadas con fotos, videos y audio optimizados en la carpeta privada. Solo funciona desde la propia computadora. No compartas el servidor de desarrollo. **Producción** usa exclusivamente los recursos seleccionados en `public/media`. Inicialmente el manifiesto está vacío. Las fotos locales, los originales, las rutas de origen y los informes privados quedan fuera de Git y de la compilación.
+**Desarrollo** combina las copias aprobadas con fotos, videos y audio optimizados en la carpeta privada. Solo funciona desde la propia computadora. No compartas el servidor de desarrollo. **Producción** usa exclusivamente los recursos seleccionados en `public/media`. El manifiesto incluye 16 fotos WebP con sus miniaturas para Recuerdos y el álbum. Los originales, las rutas de origen y los informes privados quedan fuera de Git y de la compilación.
 
 Abre `.local/revision.html` después de la importación para preparar la selección. Puedes ver todos los pasos en la [guía de personalización](docs/personalizacion.md). En desarrollo, Armonía permite reproducir manualmente las pistas locales. La carta usa una grabación local si se reconoce una única pista de voz. La versión para Pages solo incorpora los archivos que se autoricen para publicación. No hay descarga de canciones, análisis de chats ni conexiones a servicios de seguimiento.
 

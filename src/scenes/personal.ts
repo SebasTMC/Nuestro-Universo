@@ -1,6 +1,6 @@
-import { allStars, chapters, library, refugio, treasures, type Chapter } from '../data/story'
+import { allStars, chapters, firstHello, library, refugio, treasures, type Chapter } from '../data/story'
 import stats from '../data/stats.json'
-import { art } from '../config/site'
+import { art, identity } from '../config/site'
 import { get, read, save, esc, icon, btn, type Icon } from '../utils/ui'
 import { picture } from './memories'
 import { announce, content, visuals } from '../utils/runtime'
@@ -161,6 +161,36 @@ export function charms() {
     }
   buttons[0].click()
 }
+function countDaysSinceHello() {
+  const counter = get('#hello-days')
+  const calendar = new Intl.DateTimeFormat('es-MX', {
+    timeZone: identity.zone,
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  })
+  const start = Date.parse(firstHello.iso)
+  let timer: number
+  function update() {
+    const now = new Date()
+    const date = Object.fromEntries(
+      calendar.formatToParts(now).map(({ type, value }) => [type, Number(value)]),
+    )
+    // Comparamos fechas de calendario, sin depender del huso horario de quien visita la página.
+    const today = Date.UTC(date.year, date.month - 1, date.day)
+    const days = Math.max(0, (today - start) / 86_400_000)
+    const label = days.toLocaleString('es-MX') + (days === 1 ? ' día' : ' días')
+    if (counter.textContent !== label) counter.textContent = label
+    window.clearTimeout(timer)
+    timer = window.setTimeout(update, 60_000 - (now.getTime() % 60_000))
+  }
+  update()
+  document.addEventListener('visibilitychange', update)
+  return () => {
+    window.clearTimeout(timer)
+    document.removeEventListener('visibilitychange', update)
+  }
+}
 export function observatory() {
   const format = (n: number) => n.toLocaleString('es-MX')
   const main = content()
@@ -173,7 +203,10 @@ export function observatory() {
     ['“Solecito” · palabra completa', stats.solecito],
     ['“Tovi” · palabra completa', stats.tovi],
   ]
-  main.innerHTML = `<p>Datos agregados de WhatsApp · Corte al ${stats.corte}</p>
+  main.innerHTML = `<div class="first-hello">
+  <p><strong id="hello-days" aria-live="polite"></strong> desde aquel <em>“${firstHello.quote}”</em></p>
+  <button class="plain" data-go="genesis/hola"><time datetime="${firstHello.iso}">${firstHello.date}</time> ${icon('ArrowRight', 16)}</button>
+ </div>
  <div class="observatory"><figure><canvas id="streak" width="880" height="480" role="img" aria-label="993 estrellas, una por cada día de la racha"></canvas>
  <figcaption>${stats.racha} días consecutivos desde el ${stats.inicio}</figcaption></figure>
  <div class="graph"><h3>Mensajes por año</h3>${entries.map(([year, n]) => `<button data-year="${year}" style="--pct:${(n / Math.max(...Object.values(stats.anuales))) * 100}%">${year}<span></span>${format(n)}</button>`).join('')}<p id="yearDetail" aria-live="polite"></p></div></div>
@@ -208,4 +241,5 @@ export function observatory() {
       if (!reduced()) gsap.from(canvas, { scale: 0.94, opacity: 0.4, duration: 0.6 })
     }
   bars[2].click()
+  return countDaysSinceHello()
 }

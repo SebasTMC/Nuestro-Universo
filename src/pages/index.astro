@@ -1,9 +1,12 @@
 ---
 import Universe from '../layouts/Universe.astro'
 import SkyMap from '../components/SkyMap.astro'
-import {icon} from '../utils/ui'
+import {icon, routes} from '../utils/ui'
 import {identity,mediaBase} from '../config/site'
 import {allStars} from '../data/story'
+const shortNames: Record<string,string> = {
+  album: 'Álbum', treasures: 'Tesoros', observatory: 'Observatorio', collection: 'Colección',
+}
 ---
 <Universe>
  <div id="stage">
@@ -12,7 +15,7 @@ import {allStars} from '../data/story'
     <div class="brand"><img src={mediaBase+'art/marca.svg'} width="45" height="45" alt=""/><span>{identity.traveler} <i>&</i> {identity.sun}</span></div>
     <nav aria-label="Principal">
       <button data-go="map" class="current"><Fragment set:html={icon('Orbit')}/>Mapa estelar</button>
-      <button data-go="museum"><Fragment set:html={icon('Images')}/>Museo</button>
+      <button data-go="museum"><Fragment set:html={icon('Images')}/>{routes.museum[0]}</button>
       <button data-go="letter"><Fragment set:html={icon('Mail')}/>Carta final</button>
     </nav>
     <button data-go="music" class="round" aria-label="Armonía y sonido" title="Armonía y sonido"><Fragment set:html={icon('Music2')}/></button>
@@ -33,6 +36,13 @@ import {allStars} from '../data/story'
   <footer>
    <button data-go="collection" class="collection"><Fragment set:html={icon('Star',18)}/><b id="count">0</b> / {allStars.length} estrellas</button>
    <span class="hint"><Fragment set:html={icon('Mouse',16)}/> Arrastra para explorar</span>
+   <div class="sky-links" role="navigation" aria-label="Destinos del mapa estelar">
+    {Object.entries(routes).map(([id,[name,symbol]]) =>
+      <button data-go={id} title={name} aria-label={name}>
+        <Fragment set:html={icon(symbol,20)}/>{shortNames[id] || name}
+      </button>
+    )}
+   </div>
    <div class="tools">
     <button id="minus" aria-label="Alejar" title="Alejar"><Fragment set:html={icon('Minus')}/></button>
     <button id="plus" aria-label="Acercar" title="Acercar"><Fragment set:html={icon('Plus')}/></button>

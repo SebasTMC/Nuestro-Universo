@@ -7,6 +7,12 @@ export type Chapter = {
   color: string
   stars: EventStar[]
 }
+const firstMessageDate = '2023-12-18'
+export const firstHello = {
+  iso: firstMessageDate,
+  date: new Date(firstMessageDate).toLocaleDateString('es-MX', { dateStyle: 'long', timeZone: 'UTC' }),
+  quote: 'Holisssssssss',
+}
 export const chapters: Chapter[] = [
   {
     id: 'genesis',
@@ -28,8 +34,8 @@ export const chapters: Chapter[] = [
       {
         id: 'hola',
         name: 'El primer mensaje que guardo',
-        date: '18 de diciembre de 2023',
-        quote: 'Holisssssssss',
+        date: firstHello.date,
+        quote: firstHello.quote,
         text: 'Así empieza el pedacito de nuestra conversación que conservo. Para entonces ya nos conocíamos de la escuela.',
       },
     ],

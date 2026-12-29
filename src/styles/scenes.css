@@ -434,6 +434,32 @@ details p {
   fill: currentColor;
   filter: drop-shadow(0 0 7px currentColor);
 }
+.first-hello {
+  padding: 16px 0 5px;
+  background: radial-gradient(ellipse at center, #f9ad4014, transparent 70%);
+  border-block: 1px solid var(--line);
+}
+.first-hello p {
+  font: 500 clamp(24px, 3vw, 38px)/1.2 var(--serif);
+  text-wrap: balance;
+}
+#hello-days {
+  font-size: 1.4em;
+  font-weight: 600;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.first-hello em {
+  font: 400 1.15em var(--script);
+  color: var(--gold);
+}
+.first-hello .plain {
+  font-size: 14px;
+  color: var(--muted);
+}
+.first-hello .plain:hover {
+  color: var(--gold);
+}
 .observatory {
   grid-template-columns: 1.1fr 1fr;
 }
@@ -990,6 +1016,10 @@ input[type='range'] {
   }
   .numbers {
     grid-template-columns: 1fr 1fr;
+  }
+  #hello-days {
+    display: block;
+    font-size: 42px;
   }
   .numbers b {
     font-size: 32px;

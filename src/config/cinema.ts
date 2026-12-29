@@ -1,3 +1,5 @@
+import { firstHello } from '../data/story.ts'
+
 export const intro = [
   {
     at: 0,
@@ -19,7 +21,7 @@ export const intro = [
     title: 'El principio',
     text: 'Éramos simplemente dos personas que, sin saberlo, acababan de comenzar una historia.',
   },
-  { at: 62, title: '18 de diciembre de 2023 · Primer mensaje conservado', text: '“Holisssssssss”' },
+  { at: 62, title: `${firstHello.date} · Primer mensaje conservado`, text: `“${firstHello.quote}”` },
   {
     at: 75,
     title: 'Solecito',

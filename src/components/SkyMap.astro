@@ -5,7 +5,8 @@ const patterns=[
  [[6,53],[44,16],[83,36],[128,10],[152,47],[109,73],[83,36],[59,77],[6,53]],
  [[6,52],[33,24],[74,60],[91,11],[123,32],[151,17],[137,65],[74,60],[123,32]],
  [[6,41],[33,15],[81,39],[122,68],[152,43],[126,11],[81,39],[39,73],[6,41]],
- [[9,27],[57,12],[91,44],[126,25],[151,53],[117,79],[91,44],[56,67],[9,27],[25,78]]
+ [[9,27],[57,12],[91,44],[126,25],[151,53],[117,79],[91,44],[56,67],[9,27],[25,78]],
+ [[5,62],[38,51],[80,14],[119,51],[155,62],[122,70],[80,55],[38,70],[5,62]]
 ]
 ---
 <div id="atlas" aria-label="Mapa estelar interactivo" role="region">
@@ -20,7 +21,7 @@ const patterns=[
     })}
   </svg>
   <button class="sun" data-go="letter" aria-label="Solecito · Abrir carta final"><span class="solar"></span></button>
-  {chapters.slice(0,4).map((c,i)=><button data-go={c.id} class={'constellation c'+i} style={'--tint:'+c.color}>
+  {chapters.map((c,i)=><button data-go={c.id} class={'constellation c'+i} style={'--tint:'+c.color}>
     <svg viewBox="0 0 160 90" aria-hidden="true">
       <polyline points={patterns[i].map(p=>p.join(',')).join(' ')} stroke="currentColor" stroke-width=".95" fill="none" opacity=".85"/>
       {patterns[i].map(([x,y],j)=><g transform={`translate(${x} ${y}) scale(${[1.3,.7,1.16,.8,.67][(i+j)%5]})`}>

@@ -132,7 +132,7 @@ export function read<T>(key: string, fallback: T): T {
 }
 export const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 export const routes: Record<string, [string, Icon, string]> = {
-  museum: ['Mnemosine', 'Images', 'Museo de recuerdos'],
+  museum: ['Recuerdos', 'Images', 'Museo de recuerdos'],
   album: ['Álbum de aventuras', 'BookOpen', 'Un libro para volver'],
   music: ['Armonía', 'Music2', 'El planeta musical'],
   treasures: ['Pequeños tesoros', 'Gift', 'Pulsera y biblioteca'],

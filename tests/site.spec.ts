@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import { site, base } from '../deployment.mjs'
+import type { Media } from '../src/utils/runtime'
 
 const open = async (p: Page, id: string) => {
   await p.locator('header .menu').click()
@@ -128,7 +129,7 @@ test('móvil, deseos locales con edición, descarga y borrado', async ({ page })
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('./')
   await page.locator('.actions [data-go=map]').click()
-  await page.locator('[data-go=horizonte]').click()
+  await page.locator('#scene [data-go=horizonte]').click()
   await page.locator('#wish').fill('Un viaje <b>sin etiquetas</b>')
   await page.locator('#wishes form button.primary').click()
   await page.reload()
@@ -144,6 +145,61 @@ test('móvil, deseos locales con edición, descarga y borrado', async ({ page })
   await expect(page.locator('#saved p')).toHaveCount(0)
   expect(await page.locator('dialog').evaluate((d) => d.scrollWidth <= d.clientWidth)).toBeTruthy()
 })
+test('el mapa de portada ofrece los cinco años y todos los destinos en móvil y escritorio', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await page.locator('.actions [data-go=map]').click()
+  const destinations = await page
+    .locator('#scene .links button')
+    .evaluateAll((buttons) => buttons.map((b) => b.getAttribute('data-go')))
+  await close(page)
+  for (const [width, height] of [
+    [320, 660],
+    [1366, 768],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect(page.locator('#atlas .constellation small')).toHaveText([
+      '2023',
+      '2024',
+      '2025',
+      '2026',
+      '2027',
+    ])
+    for (const id of destinations) await expect(page.locator(`.sky-links [data-go="${id}"]`)).toBeVisible()
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width)
+    await page.locator('#atlas [data-go=horizonte]').click()
+    await expect(page.locator('#wish')).toBeVisible()
+    await close(page)
+  }
+})
+
+test('el contador avanza a medianoche en México y enlaza con el primer hola', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-29T05:59:00Z') })
+  await page.clock.pauseAt(new Date('2026-12-29T05:59:59Z'))
+  await page.goto('./')
+  await page.locator('.sky-links [data-go=observatory]').click()
+  await expect(page.locator('#hello-days')).toHaveText('1,106 días')
+  await expect(page.locator('.first-hello')).toContainText('Holisssssssss')
+  await page.clock.fastForward(1000)
+  await expect(page.locator('#hello-days')).toHaveText('1,107 días')
+  await expect(page.locator('#content')).not.toContainText(/Datos agregados|Corte al/)
+  await expect(page.locator('#content')).toContainText('El cariño y el compromiso')
+  await expect(page.locator('.numbers p')).toHaveText([
+    '166,850Mensajes registrados',
+    '1,008Días con mensajes',
+    '27,005Multimedia omitido',
+    '1,506Con “te quiero”',
+    '278“Solecito” · palabra completa',
+    '885“Tovi” · palabra completa',
+  ])
+  await page.locator('.first-hello button').click()
+  await expect(page.locator('.memory')).toContainText('18 de diciembre de 2023')
+  await expect(page.locator('.memory')).toContainText('Holisssssssss')
+  await page.locator('[data-go=back]').click()
+  await expect(page.locator('#hello-days')).toHaveText('1,107 días')
+})
+
 test('observatorio, cápsulas, pulsera y libros', async ({ page }) => {
   await page.goto('./')
   await open(page, 'observatory')
@@ -178,6 +234,45 @@ test('sin medios, sin controles vacíos y con libro accesible', async ({ page })
   await expect(page.locator('#voice')).toHaveCount(0)
   await expect(page.locator('#line')).toContainText('Dannita')
 })
+test('Recuerdos y el álbum cargan las fotos y miniaturas de la distribución estática', async ({
+  page,
+  baseURL,
+}) => {
+  const prod = baseURL!.replace('4392', '4393')
+  const urls: string[] = []
+  page.on('request', (r) => urls.push(r.url()))
+  await page.goto(prod)
+  await page.getByRole('navigation', { name: 'Principal' }).getByText('Recuerdos').click()
+  await expect(page.locator('#scene-title')).toHaveText('Recuerdos')
+  await expect(page.locator('.heading .eyebrow')).toContainText('Museo de recuerdos')
+  const published: Media[] = JSON.parse(await readFile('public/media/manifest.json', 'utf8'))
+  const frames = published.filter((m) => m.type === 'photo' || m.type === 'video')
+  const photos = frames.filter((m) => m.type === 'photo')
+  expect(photos.length).toBeGreaterThan(0)
+  for (const item of frames) {
+    if (item.type === 'photo') {
+      await expect(page.locator('.front img')).toHaveAttribute('src', base + 'media/' + item.src)
+      await page.locator('.front img').evaluate((img: HTMLImageElement) => img.decode())
+    }
+    await page.locator('#next').click()
+  }
+  await page.locator('#grid').click()
+  await expect(page.locator('.collage img')).toHaveCount(frames.length)
+  await page.locator('.collage img').evaluateAll((images) =>
+    Promise.all(
+      images.map((el) => {
+        const img = el as HTMLImageElement
+        img.loading = 'eager'
+        return img.decode()
+      }),
+    ),
+  )
+  await page.locator('#content [data-go=album]').click()
+  await page.locator('#reading').click()
+  await expect(page.locator('.book img')).toHaveCount(photos.filter((m) => m.album).length || photos.length)
+  expect(urls.some((url) => url.includes('/_local/'))).toBe(false)
+})
+
 test('medios privados disponibles en desarrollo sin asociar fechas', async ({ page, request, baseURL }) => {
   const list = await (await request.get(baseURL + '_local/manifest.json')).json()
   test.skip(!list.filter((m: { type: string }) => m.type === 'photo').length)
@@ -192,8 +287,9 @@ test('medios privados disponibles en desarrollo sin asociar fechas', async ({ pa
   await page.locator('#slide').click()
   await expect(page.locator('#slide')).toContainText('Pausar')
   await page.locator('#grid').click()
-  const frames = list.filter((m: { type: string }) => m.type === 'photo' || m.type === 'video')
-  await expect(page.locator('.collage button')).toHaveCount(frames.length)
+  const published: Media[] = JSON.parse(await readFile('public/media/manifest.json', 'utf8'))
+  const frames = [...published, ...list].filter((m) => m.type === 'photo' || m.type === 'video')
+  await expect(page.locator('.collage button')).toHaveCount(new Set(frames.map((m) => m.id)).size)
 })
 test('archivos sintéticos, graduación, video, voz, volumen y álbum', async ({ page }) => {
   await fixtures(page)
@@ -312,7 +408,8 @@ test('edición en el navegador sin autorizar la publicación ni alterar el manif
     .locator('article')
     .filter({ has: page.locator('img') })
     .first()
-  const resource = await photo.locator('img').getAttribute('src')
+  const resource = (await photo.locator('img').getAttribute('src'))!.slice(2)
+  const published = JSON.parse(original).some((item: { src: string }) => item.src === resource)
   await photo.getByLabel('Recuerdo', { exact: true }).selectOption('graduacion')
   await photo.getByLabel('Carta final').check()
   await photo.getByLabel('Página del álbum').check()
@@ -322,7 +419,10 @@ test('edición en el navegador sin autorizar la publicación ni alterar el manif
   await expect(page.locator('.eventphotos button')).toHaveCount(1)
   await close(page)
   await open(page, 'letter')
-  await expect(page.locator('.letterScene img')).toHaveAttribute('src', base + '_local/' + resource!.slice(2))
+  await expect(page.locator('.letterScene img')).toHaveAttribute(
+    'src',
+    base + (published ? 'media/' : '_local/') + resource,
+  )
   expect(await readFile('public/media/manifest.json', 'utf8')).toBe(original)
 })
 
