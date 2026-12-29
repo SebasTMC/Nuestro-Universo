@@ -369,6 +369,41 @@ details p {
   font-size: 28px;
   text-align: right;
 }
+.reflections {
+  max-width: 840px;
+  margin: 24px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.reflections li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(14px, 3vw, 32px);
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.note-number {
+  color: var(--gold);
+  font: 400 clamp(28px, 4vw, 42px)/1 var(--script);
+}
+.reflections h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.23;
+  text-wrap: pretty;
+}
+.reflections p {
+  margin-top: 16px;
+  color: #e1e4f4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.blank-lines {
+  height: 48px;
+  background: repeating-linear-gradient(transparent 0 23px, #ffd88a36 23px 24px);
+  mask-image: linear-gradient(to right, black 75%, transparent);
+}
 .bracelet {
   width: min(90%, 470px);
   display: flex;
@@ -411,6 +446,11 @@ details p {
 .shelf details {
   border-left: 6px double var(--gold);
   border-radius: 3px 15px 15px 3px;
+}
+.shelf details:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 520px);
+  justify-self: center;
 }
 .fragments {
   margin: 25px auto;
@@ -514,6 +554,56 @@ details p {
   display: block;
   font: 500 38px var(--serif);
   color: var(--gold);
+}
+.phrases {
+  margin: 36px auto 26px;
+}
+.phrase-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr));
+  gap: 20px;
+}
+.phrase-pair article {
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at top, #ffdd9012, transparent 75%), #10183099;
+  border-radius: 22px;
+  padding: 20px clamp(14px, 2.5vw, 32px);
+  font-variant-numeric: tabular-nums;
+}
+.phrase-pair h4 {
+  margin: 0;
+  font: 400 38px/1.1 var(--script);
+  color: var(--gold);
+}
+.phrase-pair p strong {
+  font: 600 32px var(--serif);
+}
+.phrase-pair dl {
+  margin: 16px 0 0;
+}
+.phrase-pair dl div {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  margin-top: 9px;
+}
+.phrase-pair dt {
+  font: 600 24px var(--serif);
+}
+.phrase-pair dd {
+  margin: 0;
+  text-align: right;
+  font-size: 14px;
+}
+.phrase-pair dd strong {
+  color: var(--gold);
+}
+.phrase-pair dd span {
+  display: inline-block;
+  color: var(--muted);
 }
 #wishes {
   padding: 30px 0;

@@ -1,4 +1,13 @@
-import { allStars, chapters, firstHello, library, refugio, treasures, type Chapter } from '../data/story'
+import {
+  allStars,
+  chapters,
+  firstHello,
+  library,
+  reflections,
+  refugio,
+  treasures,
+  type Chapter,
+} from '../data/story'
 import stats from '../data/stats.json'
 import { art, identity } from '../config/site'
 import { get, read, save, esc, icon, btn, type Icon } from '../utils/ui'
@@ -147,6 +156,19 @@ export function refuge() {
       .join('') +
     '</div>'
 }
+export function forTovi() {
+  const notes = reflections.map(
+    ({ question, answer }, i) => `
+    <li>
+      <div class="note-number" aria-hidden="true">0${i + 1}</div>
+      <div>
+        <h3>${esc(question || 'Reflexión ' + (i + 1))}</h3>
+        ${answer ? `<p>${esc(answer)}</p>` : '<div class="blank-lines" aria-hidden="true"></div>'}
+      </div>
+    </li>`,
+  )
+  content().innerHTML = `<ol class="reflections">${notes.join('')}</ol>`
+}
 export function charms() {
   const symbols: Icon[] = ['Sun', 'Ticket', 'BookOpen', 'IceCreamCone', 'Star']
   const main = content()
@@ -191,6 +213,19 @@ function countDaysSinceHello() {
     document.removeEventListener('visibilitychange', update)
   }
 }
+function phraseCounts() {
+  return stats.frases
+    .map(({ texto, tovi, danna }) => {
+      const row = (name: string, counts: typeof tovi) =>
+        `<div><dt>${name}</dt><dd><strong>${counts.veces}</strong> veces <span>en ${counts.mensajes} mensajes</span></dd></div>`
+      return `<article>
+      <h4>“${esc(texto)}”</h4>
+      <p><strong>${tovi.veces + danna.veces}</strong> veces en ${tovi.mensajes + danna.mensajes} mensajes</p>
+      <dl>${row(identity.traveler, tovi)}${row(identity.friend, danna)}</dl>
+    </article>`
+    })
+    .join('')
+}
 export function observatory() {
   const format = (n: number) => n.toLocaleString('es-MX')
   const main = content()
@@ -211,6 +246,10 @@ export function observatory() {
  <figcaption>${stats.racha} días consecutivos desde el ${stats.inicio}</figcaption></figure>
  <div class="graph"><h3>Mensajes por año</h3>${entries.map(([year, n]) => `<button data-year="${year}" style="--pct:${(n / Math.max(...Object.values(stats.anuales))) * 100}%">${year}<span></span>${format(n)}</button>`).join('')}<p id="yearDetail" aria-live="polite"></p></div></div>
  <div class="numbers">${numbers.map(([label, n]) => `<p><b>${format(n)}</b>${label}</p>`).join('')}</div>
+ <section class="phrases" aria-labelledby="phrases-title">
+   <h3 id="phrases-title">En nuestras palabras</h3>
+   <div class="phrase-pair">${phraseCounts()}</div>
+ </section>
  <p class="caption">Estas cifras cuentan mensajes. El cariño y el compromiso de una amistad no se miden así.</p>`
   const canvas = get<HTMLCanvasElement>('#streak'),
     ctx = canvas.getContext('2d')

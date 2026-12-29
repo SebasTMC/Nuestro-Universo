@@ -206,6 +206,16 @@ test('observatorio, cápsulas, pulsera y libros', async ({ page }) => {
   await page.goto('./')
   await open(page, 'observatory')
   await expect(page.locator('canvas#streak')).toHaveAttribute('data-count', '993')
+  const phrases = page.locator('.phrase-pair article')
+  await expect(phrases.locator('h4')).toHaveText(['“te amo”', '“te amito”'])
+  await expect(phrases.locator('p')).toHaveText(['503 veces en 490 mensajes', '123 veces en 123 mensajes'])
+  await expect(phrases.locator('dt')).toHaveText(['Tovi', 'Danna', 'Tovi', 'Danna'])
+  await expect(phrases.locator('dd')).toHaveText([
+    '461 veces en 448 mensajes',
+    '42 veces en 42 mensajes',
+    '40 veces en 40 mensajes',
+    '83 veces en 83 mensajes',
+  ])
   await page.locator('[data-year="2024"]').click()
   await expect(page.locator('#yearDetail')).toContainText('50,773')
   await axe(page)
@@ -216,10 +226,30 @@ test('observatorio, cápsulas, pulsera y libros', async ({ page }) => {
   await expect(page.locator('details[open]')).toContainText('abachito')
   await close(page)
   await open(page, 'treasures')
+  await expect(page.locator('.bracelet button')).toHaveCount(5)
   await page.locator('[data-key="3"]').click()
   await expect(page.locator('.dedication')).toContainText('diciembre')
-  await page.locator('.shelf summary').first().click()
+  await expect(page.locator('.shelf summary')).toHaveText(['Entre hechizos'])
+  await page.locator('.shelf summary').click()
   await expect(page.locator('details[open] p')).toBeVisible()
+})
+test('De Danna para Tovi tiene espacio para tres reflexiones y se abre desde la portada', async ({
+  page,
+}) => {
+  await page.goto('./')
+  await page.locator('.sky-links [data-go=reflections]').click()
+  await expect(page.locator('#scene-title')).toHaveText('De Danna para Tovi')
+  await expect(page.locator('.reflections li')).toHaveCount(3)
+  await expect(page.locator('.note-number')).toHaveText(['01', '02', '03'])
+  await expect(page.locator('.reflections h3')).toContainText([
+    'mi mejor amigo',
+    'revivir',
+    '¿por qué me amas?',
+  ])
+  await axe(page)
+  await close(page)
+  await page.goto('./#para-tovi')
+  await expect(page.locator('.reflections li')).toHaveCount(3)
 })
 test('sin medios, Recuerdos ofrece volver al mapa estelar', async ({ page }) => {
   await page.route('**/*/manifest.json', (r) => r.fulfill({ json: [] }))
@@ -402,6 +432,7 @@ test('navegación compacta y cápsulas sin desbordamiento a 320 px', async ({ pa
     'museum',
     'observatory',
     'refuge',
+    'reflections',
     'horizonte',
     'treasures',
     'music',

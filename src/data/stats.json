@@ -2,6 +2,18 @@
   "corte":"27 de diciembre de 2026",
   "total":166850, "dias":1008, "racha":993, "inicio":"9 de abril de 2024",
   "omitidos":27005, "teQuiero":1506, "solecito":278, "tovi":885,
+  "frases": [
+    {
+      "texto": "te amo",
+      "tovi": { "veces": 461, "mensajes": 448 },
+      "danna": { "veces": 42, "mensajes": 42 }
+    },
+    {
+      "texto": "te amito",
+      "tovi": { "veces": 40, "mensajes": 40 },
+      "danna": { "veces": 83, "mensajes": 83 }
+    }
+  ],
   "anuales":{"2023":14,"2024":50773,"2025":81393,"2026":34670},
   "dias2025":365
 }

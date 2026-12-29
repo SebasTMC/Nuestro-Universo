@@ -137,6 +137,7 @@ export const routes: Record<string, [string, Icon, string]> = {
   treasures: ['Pequeños tesoros', 'Gift', 'Pulsera y biblioteca'],
   observatory: ['Observatorio de Tovi', 'Telescope', 'Nuestro cielo en cifras'],
   refuge: ['Refugio', 'Heart', 'Cartas para Solecito'],
+  reflections: ['De Danna para Tovi', 'Sparkles', 'Tres reflexiones'],
   collection: ['Colección del viajero', 'Star', 'Estrellas descubiertas'],
   letter: ['Carta final', 'Mail', 'De Tovi para Dannita'],
 }

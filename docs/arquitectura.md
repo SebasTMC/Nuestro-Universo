@@ -21,7 +21,11 @@ La introducción y la despedida usan segundos relativos. La despedida admite ava
 
 ## Datos y publicación
 
-El observatorio lee únicamente `src/data/stats.json`. El número de estrellas procede de la racha validada de 993 días. Los deseos, el modo de visualización y los identificadores de recuerdos se guardan en `localStorage` bajo las claves `universo.wishes`, `universo.mode` y `universo.stars`. Los deseos se muestran como texto escapado. El botón de exportación genera un archivo JSON local con una URL temporal.
+El Observatorio usa la fecha del primer saludo de `src/data/story.ts` y las cifras de `src/data/stats.json`. El número de estrellas procede de la racha validada de 993 días. Cada frase se cuenta por remitente, con las palabras completas y sin distinguir mayúsculas. Si aparece varias veces en un mensaje, se contabilizan todas las apariciones y un solo mensaje. Las variantes con letras alargadas quedan fuera del conteo. El sitio solo recibe los totales.
+
+Las tres preguntas de **De Danna para Tovi** están en `reflections` dentro de `src/data/story.ts`. Cada `answer` vacío deja dos líneas en blanco. Cuando se añade una respuesta, el sitio la muestra como texto con sus saltos de línea. La página no recoge respuestas.
+
+Los deseos, el modo de visualización y los identificadores de recuerdos se guardan en `localStorage` bajo las claves `universo.wishes`, `universo.mode` y `universo.stars`. Los deseos se muestran como texto escapado. El botón de exportación genera un archivo JSON local con una URL temporal.
 
 El importador recorre las carpetas en orden estable. Sharp orienta, limita el lado mayor a 1920 px y crea WebP y miniaturas de hasta 480 px sin conservar los metadatos. Compara el contenido optimizado para detectar duplicados de imagen. La deduplicación no intenta identificar fotos visualmente similares. Para audio y video usa FFprobe y FFmpeg locales, quita metadatos, capítulos, subtítulos y datos auxiliares, conserva el primer flujo necesario y convierte a MP3 o MP4 H.264 con audio AAC opcional. Genera una miniatura WebP de cada video. Informa si un archivo audiovisual optimizado supera 95 MiB.
 

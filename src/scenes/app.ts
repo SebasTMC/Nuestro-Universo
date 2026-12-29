@@ -3,7 +3,7 @@ import { chapters } from '../data/story'
 import { btn, icon, esc, get, reduced, routes } from '../utils/ui'
 import { content, dialog, ready, visuals, type Cleanup } from '../utils/runtime'
 import { initMap } from './map'
-import { chapter, collection, count, observatory, refuge, charms } from './personal'
+import { chapter, collection, count, observatory, refuge, charms, forTovi } from './personal'
 import { emptyMuseum, gallery } from './memories'
 import { introduction, finale, harmony } from './cinema'
 
@@ -99,6 +99,8 @@ function go(route: string, back = false) {
         return observatory()
       case 'refuge':
         return refuge()
+      case 'reflections':
+        return forTovi()
       case 'treasures':
         return charms()
       case 'music':
@@ -120,11 +122,18 @@ document.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-go]')
   if (b?.dataset.go) go(b.dataset.go)
 })
-function openMosaic() {
-  if (location.hash === '#mosaico') go('museum/mosaico')
+function openDestination() {
+  const targets: Record<string, string> = {
+    '#mosaico': 'museum/mosaico',
+    '#observatorio': 'observatory',
+    '#para-tovi': 'reflections',
+    '#tesoros': 'treasures',
+  }
+  const target = targets[location.hash]
+  if (target) go(target)
 }
-window.addEventListener('hashchange', openMosaic)
-openMosaic()
+window.addEventListener('hashchange', openDestination)
+openDestination()
 dialog.oncancel = (e) => {
   e.preventDefault()
   close()

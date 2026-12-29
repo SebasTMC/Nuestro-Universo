@@ -206,6 +206,23 @@ export const chapters: Chapter[] = [
   },
 ]
 export const allStars = chapters.flatMap((c) => c.stars)
+export const reflections = [
+  {
+    question:
+      '¿En qué momento pasaste de pensar «me cae mal» a decir «es mi mejor amigo, mi confidente»? ¿Qué pasó para que te dieras cuenta de que querías una amistad así conmigo?',
+    answer: '',
+  },
+  {
+    question:
+      'Si pudieras revivir un día o una aventura que hayamos compartido, tal y como pasó, ¿cuál elegirías y por qué?',
+    answer: '',
+  },
+  {
+    question:
+      'Ya sé que soy encantador contigo, que te doy regalos y qué sé yo… Pero, además de lo obvio, ¿por qué me amas? ¿Qué es eso que te hace decir «por esto amo a Tovi»?',
+    answer: '',
+  },
+]
 export const refugio = [
   [
     'Gracias por estar en mi vida',
@@ -247,9 +264,5 @@ export const library = [
   [
     'Entre hechizos',
     'Harry Potter me lleva a dos recuerdos distintos. Aquella primera salida al cine y los libros que significan tanto en nuestra historia.',
-  ],
-  [
-    'Otros futuros',
-    'Los juegos del hambre tiene un lugar en este librero por tu gusto por las historias de mundos distópicos. Aquí te dejo también espacio para tus próximas lecturas.',
   ],
 ]
