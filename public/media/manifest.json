@@ -2,6 +2,7 @@
   {
     "id": "07efcc669a81c78280dc",
     "order": 1,
+    "description": "Al salir de Encuentro Fortuna, el día que celebramos mi cumpleaños.",
     "type": "photo",
     "src": "07efcc669a81c78280dc.webp",
     "width": 542,
@@ -11,6 +12,7 @@
   {
     "id": "4688c7f369cf3cf6fdea",
     "order": 2,
+    "description": "El día de su cumpleaños.",
     "type": "photo",
     "src": "4688c7f369cf3cf6fdea.webp",
     "width": 1167,
@@ -20,6 +22,7 @@
   {
     "id": "4c24ef29795bafc2989b",
     "order": 3,
+    "description": "Sentados, esperando el concierto de Imagine Dragons.",
     "type": "photo",
     "src": "4c24ef29795bafc2989b.webp",
     "width": 1280,
@@ -29,6 +32,7 @@
   {
     "id": "541b7cf7f1fa3068e29f",
     "order": 4,
+    "description": "El día que me acompañó a recoger mi foto de graduación.",
     "type": "photo",
     "src": "541b7cf7f1fa3068e29f.webp",
     "width": 960,
@@ -38,6 +42,7 @@
   {
     "id": "5dab6e3592394c16a411",
     "order": 5,
+    "description": "Foto tomada el día que mi madre la conoció, el día de mi graduación.",
     "type": "photo",
     "src": "5dab6e3592394c16a411.webp",
     "width": 529,
@@ -47,6 +52,7 @@
   {
     "id": "5e0d1f9194331e1c4cf0",
     "order": 6,
+    "description": "El regalo de regalos, su pulsera para charms.",
     "type": "photo",
     "src": "5e0d1f9194331e1c4cf0.webp",
     "width": 864,
@@ -56,6 +62,7 @@
   {
     "id": "80aafb85a4b26870c87c",
     "order": 7,
+    "description": "Día de cine y regalo de Navidad, nuestro álbum.",
     "type": "photo",
     "src": "80aafb85a4b26870c87c.webp",
     "width": 960,
@@ -65,6 +72,7 @@
   {
     "id": "8f3eba2b8242f2ebfeb9",
     "order": 8,
+    "description": "Día de concierto de José José.",
     "type": "photo",
     "src": "8f3eba2b8242f2ebfeb9.webp",
     "width": 1280,
@@ -74,6 +82,7 @@
   {
     "id": "960feb513181f6637869",
     "order": 9,
+    "description": "El día de mi cumpleaños te acompañé a tu escuela.",
     "type": "photo",
     "src": "960feb513181f6637869.webp",
     "width": 719,
@@ -83,6 +92,7 @@
   {
     "id": "9890fccf1e2def1f4c33",
     "order": 10,
+    "description": "Nuevamente José José, pero te veías muy linda ese día.",
     "type": "photo",
     "src": "9890fccf1e2def1f4c33.webp",
     "width": 1440,
@@ -92,6 +102,7 @@
   {
     "id": "ae240b16ddc7c3572ed8",
     "order": 11,
+    "description": "Foto de mi sudadera robada. Porfa, regrésamela. Me gusta y así huele a ti.",
     "type": "photo",
     "src": "ae240b16ddc7c3572ed8.webp",
     "width": 1599,
@@ -101,6 +112,7 @@
   {
     "id": "c15c819d46c25b55a693",
     "order": 12,
+    "description": "El día del concierto de Kevin Kaarl.",
     "type": "photo",
     "src": "c15c819d46c25b55a693.webp",
     "width": 1280,
@@ -110,6 +122,7 @@
   {
     "id": "c44512c86cbcff1dbd48",
     "order": 13,
+    "description": "Una foto random que me encanta.",
     "type": "photo",
     "src": "c44512c86cbcff1dbd48.webp",
     "width": 899,
@@ -119,6 +132,7 @@
   {
     "id": "dd9a1c9624f04153628b",
     "order": 14,
+    "description": "A la entrada del concierto de Imagine Dragons.",
     "type": "photo",
     "src": "dd9a1c9624f04153628b.webp",
     "width": 960,
@@ -128,6 +142,7 @@
   {
     "id": "ea325ded05ceb858fb4f",
     "order": 15,
+    "description": "Día de ver Avatar con el conjunto de Harry Potter.",
     "type": "photo",
     "src": "ea325ded05ceb858fb4f.webp",
     "width": 1280,
@@ -137,6 +152,7 @@
   {
     "id": "f1b1a8bf346e8a699fbf",
     "order": 16,
+    "description": "Foto random. Me encantan tus fotos random. Ese día me enseñaste tu fleco.",
     "type": "photo",
     "src": "f1b1a8bf346e8a699fbf.webp",
     "width": 899,
@@ -146,6 +162,7 @@
   {
     "id": "315cf85bd85c4878ec68",
     "order": 17,
+    "description": "Esa última vez que te vi en enero del 26… De haber sabido que me costaría tanto volver a verte, nunca te habría dejado de abrazar.",
     "type": "photo",
     "src": "315cf85bd85c4878ec68.webp",
     "width": 960,
@@ -155,6 +172,7 @@
   {
     "id": "fa93b7444f73d08dff56",
     "order": 18,
+    "description": "Fotito random con tus audífonos, estudiando y con tus pelitos locos.",
     "type": "photo",
     "src": "fa93b7444f73d08dff56.webp",
     "width": 720,
@@ -164,6 +182,7 @@
   {
     "id": "6b6bb2fd000fc58ebfaa",
     "order": 19,
+    "description": "Fotito random camino a tu escuela.",
     "type": "photo",
     "src": "6b6bb2fd000fc58ebfaa.webp",
     "width": 899,
@@ -173,6 +192,7 @@
   {
     "id": "175854bfb73bd92f200f",
     "order": 20,
+    "description": "Fotito random saliendo del hospital.",
     "type": "photo",
     "src": "175854bfb73bd92f200f.webp",
     "width": 899,
@@ -182,6 +202,7 @@
   {
     "id": "d673badaf19136787ce7",
     "order": 21,
+    "description": "Otra vez el día del concierto. Te ves hermosa.",
     "type": "photo",
     "src": "d673badaf19136787ce7.webp",
     "width": 586,
@@ -191,6 +212,7 @@
   {
     "id": "bbd827eb833e2a154d42",
     "order": 22,
+    "description": "Tú leyendo la cosa más cursi que te he hecho y a la que más horas le he dedicado. A mano y con mi letra fea.",
     "type": "photo",
     "src": "bbd827eb833e2a154d42.webp",
     "width": 960,
@@ -200,6 +222,7 @@
   {
     "id": "de3326767dbbe8ab9b37",
     "order": 23,
+    "description": "El día que fuimos a ver Cómo entrenar a tu dragón. Te di el peluche de Tormenta y yo me quedé con la palomera que siempre uso para mi botana.",
     "type": "photo",
     "src": "de3326767dbbe8ab9b37.webp",
     "width": 900,
@@ -209,6 +232,7 @@
   {
     "id": "4f5e24a78ca8b68870ae",
     "order": 24,
+    "description": "Me habría encantado verte en persona tan hermosa, pero fuiste a ver a Morat con tu mami. Un gran regalo para ti.",
     "type": "photo",
     "src": "4f5e24a78ca8b68870ae.webp",
     "width": 739,
