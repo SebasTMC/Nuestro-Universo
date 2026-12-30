@@ -1122,8 +1122,22 @@ input[type='range'] {
 #full p {
   margin: 14px 0;
 }
-#full p:nth-last-child(-n + 5) {
+#full p:nth-last-of-type(-n + 5) {
   font: 32px/1.2 var(--script);
+  color: var(--gold);
+}
+#full blockquote {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  margin-top: 30px;
+  text-align: center;
+  text-wrap: balance;
+  font: 500 clamp(25px, 2.5vw, 32px)/1.25 var(--serif);
+}
+.farewell-signature {
+  display: block;
+  margin-top: 16px;
+  font: 400 clamp(30px, 3vw, 40px)/1.1 var(--script);
   color: var(--gold);
 }
 .fallback {

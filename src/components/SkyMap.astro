@@ -1,6 +1,7 @@
 ---
 import {chapters} from '../data/story'
 import {art} from '../config/site'
+import Starlight from './Starlight.astro'
 const patterns=[
  [[6,53],[44,16],[83,36],[128,10],[152,47],[109,73],[83,36],[59,77],[6,53]],
  [[6,52],[33,24],[74,60],[91,11],[123,32],[151,17],[137,65],[74,60],[123,32]],
@@ -32,5 +33,6 @@ const patterns=[
   </button>)}
   <button class="traveler" data-go="collection" aria-label="Tovi · Colección del viajero"><img src={art('tovi')} draggable="false" alt="" /></button>
   <span class="comet" aria-hidden="true"></span>
+  <Starlight/>
  </div>
 </div>

@@ -39,6 +39,7 @@ import {
   Trash2,
   Volume2,
   VolumeX,
+  WandSparkles,
   X,
   ZoomIn,
   type IconNode,
@@ -84,6 +85,7 @@ const icons = {
   Trash2,
   Volume2,
   VolumeX,
+  WandSparkles,
   X,
   ZoomIn,
 }

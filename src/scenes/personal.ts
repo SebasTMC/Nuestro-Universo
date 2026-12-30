@@ -2,6 +2,7 @@ import {
   allStars,
   chapters,
   firstHello,
+  hiddenLetter,
   library,
   reflections,
   refugio,
@@ -144,6 +145,18 @@ function wishes() {
   }
   render()
 }
+const seal = `<span class="wax" aria-hidden="true">${esc(identity.traveler[0])}<i>&amp;</i>${esc(identity.sun[0])}</span>`
+export function secret() {
+  content().innerHTML = `<article class="secret-letter">
+    <div class="towers" aria-hidden="true"></div>
+    <div class="stationery">
+      ${seal}
+      <p>${esc(hiddenLetter.text)}</p>
+      <em>${esc(hiddenLetter.closing)}<br>— ${esc(identity.traveler)}</em>
+    </div>
+  </article>
+  <button class="plain" data-go="genesis/guias">${icon('Star', 17)} Volver al día de las guías ${icon('ArrowRight', 16)}</button>`
+}
 export function refuge() {
   const main = content()
   main.innerHTML =
@@ -151,7 +164,10 @@ export function refuge() {
     refugio
       .map(
         ([title, text]) =>
-          `<details><summary>${icon('Mail')}${title}</summary><p>${text}</p><em>Con cariño, Tovi</em></details>`,
+          `<details>
+            <summary><span class="envelope" aria-hidden="true">${seal}</span>${esc(title)}</summary>
+            <div class="stationery"><p>${esc(text)}</p><em>Con cariño, Tovi</em></div>
+          </details>`,
       )
       .join('') +
     '</div>'
@@ -199,12 +215,39 @@ export function forTovi() {
     }
   }
 }
-export function charms() {
+export function charms(openBook = false) {
   const symbols: Icon[] = ['Sun', 'Ticket', 'BookOpen', 'IceCreamCone', 'Star']
   const main = content()
   main.innerHTML = `<h3>Una pulsera de recuerdos</h3><div class="bracelet">${treasures.map(([name], i) => `<button class="round" data-key="${i}" aria-label="${name}" style="--drop:${[8, 35, 47, 35, 8][i]}px">${icon(symbols[i], 25)}</button>`).join('')}</div>
  <p class="dedication" aria-live="polite"></p>
- <h3>Biblioteca espacial</h3><div class="shelf">${library.map(([title, text]) => `<details><summary>${icon('BookOpen')}${title}</summary><p>${text}</p></details>`).join('')}</div>`
+ <h3>Biblioteca espacial</h3><div class="shelf">${library
+   .map(
+     ([title, text]) => `
+   <details ${openBook ? 'open' : ''}>
+    <summary>${icon('BookOpen', 24)}${esc(title)}</summary>
+    <div class="spellbook">
+      <div class="towers" aria-hidden="true"></div>
+      <p>${esc(text)}</p>
+      <button data-go="aurora/tepeyac">${icon('Ticket')}Nuestra primera salida al cine ${icon('ChevronRight', 17)}</button>
+      <button data-go="infinito/regalos">${icon('Gift')}Los libros y tu pulsera ${icon('ChevronRight', 17)}</button>
+      <button class="cinema-photo" hidden>${icon('Camera')}Tu conjunto de Harry Potter ${icon('ChevronRight', 17)}</button>
+      <button class="spell-link" data-go="lumos">${icon('WandSparkles')} Lumos · Sigue las huellas</button>
+    </div>
+   </details>`,
+   )
+   .join('')}</div>`
+  const book = get<HTMLDetailsElement>('.shelf details', main)
+  const reveal = () => book.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' })
+  book.ontoggle = () => {
+    if (book.open) reveal()
+  }
+  ready.then(() => {
+    const photo = visuals().find((m) => m.id === 'ea325ded05ceb858fb4f')
+    if (!photo) return
+    const link = get<HTMLButtonElement>('.cinema-photo', main)
+    link.dataset.go = 'museum/' + photo.id
+    link.hidden = false
+  })
   const buttons = main.querySelectorAll<HTMLButtonElement>('[data-key]')
   for (const b of buttons)
     b.onclick = () => {

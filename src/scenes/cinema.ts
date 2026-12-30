@@ -164,6 +164,11 @@ export function finale(go: Go) {
   const photos = media.filter((m) => m.type === 'photo' && m.final)
   const voice = media.find((m) => m.type === 'voice')
   const main = content()
+  const line = ({ text, signature }: (typeof letter)[number]) =>
+    esc(text) + (signature ? `<span class="farewell-signature">${esc(signature)}</span>` : '')
+  const transcript = letter
+    .map((entry) => (entry.signature ? `<blockquote>${line(entry)}</blockquote>` : `<p>${line(entry)}</p>`))
+    .join('')
   const date = new Intl.DateTimeFormat('es-MX', {
     day: 'numeric',
     month: 'long',
@@ -181,7 +186,7 @@ export function finale(go: Go) {
    <button id="sequence" class="pill">${icon('Play', 16)} Ver secuencia</button>
    <button class="pill" id="transcript">${icon('BookOpen')} Leer carta completa</button>
   </div>
-  <article id="full" hidden>${letter.map((l) => '<p>' + esc(l.text) + '</p>').join('')}</article>
+  <article id="full" hidden>${transcript}</article>
   <div id="sunrise" hidden aria-hidden="true">✦<span>✧</span>✦<span>✧</span>✦</div>
   <button id="future" class="plain" data-go="horizonte">Descubrir Horizonte ${icon('ArrowRight')}</button></div>`
   let i = -1,
@@ -195,7 +200,7 @@ export function finale(go: Go) {
   }
   function advance() {
     if (!playing) return
-    const seconds = (letter[i + 1]?.at ?? letter[i].at + 7) - letter[i].at
+    const seconds = i === letter.length - 1 ? 13 : letter[i + 1].at - letter[i].at
     timer = window.setTimeout(() => {
       if (i === letter.length - 1) {
         pause()
@@ -230,7 +235,7 @@ export function finale(go: Go) {
     scene.innerHTML = frame
       ? picture(frame)
       : `<img src="${art(i < 3 ? 'tovi' : i < 7 ? 'cielo' : 'sol')}" alt="">`
-    get('#line').textContent = letter[i].text
+    get('#line').innerHTML = line(letter[i])
     get('#position').textContent = i + 1 + ' / ' + letter.length
     get<HTMLButtonElement>('#prev').disabled = i === 0
     get('#next').ariaLabel = i === letter.length - 1 ? 'Ir a Horizonte' : 'Frase siguiente'

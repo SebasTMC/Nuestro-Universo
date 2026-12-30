@@ -3,7 +3,7 @@ import { chapters } from '../data/story'
 import { btn, icon, esc, get, reduced, routes } from '../utils/ui'
 import { content, dialog, ready, visuals, type Cleanup } from '../utils/runtime'
 import { initMap } from './map'
-import { chapter, collection, count, observatory, refuge, charms, forTovi } from './personal'
+import { chapter, collection, count, observatory, refuge, charms, forTovi, secret } from './personal'
 import { emptyMuseum, gallery } from './memories'
 import { introduction, finale, harmony } from './cinema'
 
@@ -36,9 +36,16 @@ function menu(map: boolean) {
     .join('')
   content().innerHTML = `<div class="destinations">${chapters.map((c) => `<button style="--tint:${c.color}" data-go="${c.id}"><span>✦</span>${c.name}<small>${c.year}</small></button>`).join('')}</div>
   <div class="links ${map ? '' : 'compact'}">${routeList}</div>
+  ${map ? `<button class="spell-link" data-go="lumos">${icon('WandSparkles')} Lumos · Sigue las huellas</button>` : ''}
   <button class="plain" data-go="intro">${icon('Play', 16)} Ver introducción</button>`
 }
 function go(route: string, back = false) {
+  if (route === 'lumos') {
+    close()
+    sky.illuminate()
+    get('#lumos').focus({ preventScroll: true })
+    return
+  }
   if (route === 'home') {
     close()
     return
@@ -57,7 +64,12 @@ function go(route: string, back = false) {
   const name =
     c?.name ||
     routes[id]?.[0] ||
-    ({ map: 'Mapa estelar', menu: 'Menú', intro: 'Nuestro universo' } as Record<string, string>)[id]
+    (
+      { map: 'Mapa estelar', menu: 'Menú', intro: 'Nuestro universo', secret: 'Para mi Solecito' } as Record<
+        string,
+        string
+      >
+    )[id]
   if (!name) return
   reset()
   if (!back) stack.push(route)
@@ -75,7 +87,9 @@ function go(route: string, back = false) {
       ? 'Elige tu destino'
       : id === 'menu'
         ? 'Tovi & Solecito'
-        : routes[id]?.[2] || ''
+        : id === 'secret'
+          ? 'Una estrella escondida'
+          : routes[id]?.[2] || ''
   dialog.innerHTML = `<div class="panel"><div class="topbar">${stack.length > 1 ? btn('ArrowLeft', 'Atrás', 'data-go="back"') : '<span></span>'}
   ${id === 'intro' ? '' : btn('X', 'Cerrar y volver al universo', 'data-go="home"')}</div>
   <div class="heading"><div class="eyebrow">✦ ${esc(tag)}</div><h2 id="scene-title" tabindex="-1">${name}</h2></div>
@@ -99,10 +113,12 @@ function go(route: string, back = false) {
         return observatory()
       case 'refuge':
         return refuge()
+      case 'secret':
+        return secret()
       case 'reflections':
         return forTovi()
       case 'treasures':
-        return charms()
+        return charms(arg === 'hechizos')
       case 'music':
         return harmony()
       case 'intro':
@@ -120,6 +136,7 @@ function go(route: string, back = false) {
 }
 document.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-go]')
+  if (b?.closest('.spellbook') && stack.at(-1) === 'treasures') stack[stack.length - 1] = 'treasures/hechizos'
   if (b?.dataset.go) go(b.dataset.go)
 })
 function openDestination() {
@@ -128,6 +145,8 @@ function openDestination() {
     '#observatorio': 'observatory',
     '#para-tovi': 'reflections',
     '#tesoros': 'treasures',
+    '#hechizos': 'treasures/hechizos',
+    '#refugio': 'refuge',
   }
   const target = targets[location.hash]
   if (target) go(target)

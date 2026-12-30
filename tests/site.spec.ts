@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import { site, base } from '../deployment.mjs'
-import { reflections } from '../src/data/story'
+import { hiddenLetter, reflections, refugio } from '../src/data/story'
 import type { Media } from '../src/utils/runtime'
 
 const open = async (p: Page, id: string) => {
@@ -177,6 +177,66 @@ test('el mapa de portada ofrece los cinco años y todos los destinos en móvil y
   }
 })
 
+test('Lumos revela una carta fuera de la colección y Nox vuelve a ocultarla', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 660 })
+  await page.goto('./')
+  const wand = page.locator('#lumos')
+  const star = page.locator('#secret-star')
+  await expect(star).toBeHidden()
+  await wand.press('Enter')
+  await expect(wand).toHaveText('Nox')
+  await expect(page.locator('#trail .step').last()).toHaveCSS('opacity', '1')
+  await page.keyboard.press('Tab')
+  await expect(star).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.secret-letter p')).toHaveText(hiddenLetter.text)
+  await expect(page.locator('.secret-letter em')).toContainText(hiddenLetter.closing)
+  await axe(page)
+  await close(page)
+  await expect(page.locator('#count')).toHaveText('0')
+  await wand.click()
+  await expect(star).toBeHidden()
+  await expect(wand).toHaveText('Lumos')
+  await page.locator('.actions [data-go=map]').click()
+  await page.locator('[data-go=lumos]').click()
+  await star.click()
+  await page.locator('[data-go="genesis/guias"]').click()
+  await expect(page.locator('.memory h3')).toContainText('guías de circuitos')
+  await page.locator('[data-go=back]').click()
+  await expect(page.locator('.secret-letter')).toBeVisible()
+})
+test('Los siete sobres de Refugio conservan sus cartas y firmas', async ({ page }) => {
+  await page.goto('./#refugio')
+  await expect(page.locator('.envelope .wax')).toHaveCount(refugio.length)
+  for (const [i, [title, text]] of refugio.entries()) {
+    const note = page.locator('.letters details').nth(i)
+    await note.getByText(title).click()
+    await expect(note.locator('p')).toHaveText(text)
+    await expect(note.locator('em')).toHaveText('Con cariño, Tovi')
+  }
+  await axe(page)
+})
+test('Entre hechizos conecta el cine, los libros, la foto y el camino de luz', async ({ page }) => {
+  await page.goto('./#tesoros')
+  await page.locator('.shelf summary').click()
+  const book = page.locator('.spellbook')
+  await expect(book).toBeVisible()
+  await axe(page)
+  for (const [destination, title] of [
+    ['aurora/tepeyac', 'Nuestra primera salida'],
+    ['infinito/regalos', 'Historias para llevar'],
+  ]) {
+    await book.locator(`[data-go="${destination}"]`).click()
+    await expect(page.locator('.memory h3')).toHaveText(title)
+    await page.locator('[data-go=back]').click()
+    await expect(book).toBeVisible()
+  }
+  await book.locator('.cinema-photo').click()
+  await expect(page.locator('.caption')).toContainText('Avatar con el conjunto de Harry Potter')
+  await page.locator('[data-go=back]').click()
+  await book.locator('.spell-link').click()
+  await expect(page.locator('#secret-star')).toBeVisible()
+})
 test('el contador avanza a medianoche en México y enlaza con el primer hola', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-29T05:59:00Z') })
   await page.clock.pauseAt(new Date('2026-12-29T05:59:59Z'))
@@ -395,7 +455,7 @@ test('archivos sintéticos, graduación, video, voz y volumen', async ({ page })
   await open(page, 'letter')
   await page.locator('#voice').click()
   await expect(page.locator('#voice')).toHaveText('Pausar voz')
-  await expect(page.locator('#line')).toContainText('tu Tovi')
+  await expect(page.locator('#line .farewell-signature')).toHaveText('— Tu Tovi ☀️')
 })
 
 test('gesto horizontal en museo, retorno al año y manejo de imagen rota', async ({ page }) => {
@@ -440,6 +500,15 @@ test('carta leída a ritmo propio, pausa y transición final a Horizonte', async
   await page.locator('#sequence').click()
   for (let i = 0; i < 10; i++) await page.locator('#next').click()
   await expect(page.locator('#line')).toHaveText('Con todo mi cariño, tu Tovi.')
+  await page.locator('#next').click()
+  const ending =
+    'Si algún día se te olvida lo mucho que significas para mí, vuelve aquí. Hice todo un universo para recordártelo.'
+  await expect(page.locator('#line')).toContainText(ending)
+  await expect(page.locator('#line .farewell-signature')).toHaveText('— Tu Tovi ☀️')
+  await page.locator('#transcript').click()
+  await expect(page.locator('#full blockquote')).toContainText(ending)
+  await expect(page.locator('#full .farewell-signature')).toHaveText('— Tu Tovi ☀️')
+  await page.locator('#transcript').click()
   await expect(page.locator('#sunrise')).toBeVisible()
   await page.locator('#next').click()
   await expect(page.locator('#scene-title')).toHaveText('Horizonte')

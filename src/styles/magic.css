@@ -1,0 +1,308 @@
+/* El camino se mueve y cambia de tamaño junto con las constelaciones. */
+#space #lumos {
+  z-index: 1;
+  top: 17%;
+  left: 47.5%;
+  gap: clamp(4px, 1cqw, 10px);
+  min-width: min(27cqw, 128px);
+  padding: 0 clamp(4px, 2cqw, 18px);
+  border-radius: 40px;
+  border: 1px solid #e4bd7266;
+  color: var(--gold);
+  background: linear-gradient(160deg, #19223bda, #090e24ee);
+  font: italic 500 clamp(18px, 4cqw, 24px) var(--serif);
+  box-shadow:
+    0 0 25px #ffbd5017,
+    inset 0 0 12px #e6ae3e0d;
+}
+#lumos svg {
+  width: clamp(16px, 4cqw, 21px);
+  filter: drop-shadow(0 0 5px #ffce69a1);
+}
+#space #lumos:is(:hover, [aria-pressed='true'], :focus-visible) {
+  color: #fff2c5;
+  border-color: var(--gold);
+  box-shadow:
+    0 0 28px #ffbd5040,
+    inset 0 0 16px #e6ae3e40;
+}
+#trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #ffedaa2a 20%, #ffb94529 45%, transparent);
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+#trail use {
+  opacity: 0;
+}
+#trail .mote {
+  translate: 0 22px;
+}
+.lit #trail,
+.lit #trail use {
+  opacity: 1;
+}
+.lit #trail use {
+  transition:
+    opacity 0.24s var(--delay),
+    translate 0.9s var(--delay) ease-out;
+}
+.lit #trail .mote {
+  translate: 0 0;
+}
+.step {
+  filter: drop-shadow(0 0 5px #ffb039) drop-shadow(0 2px 4px #170e0b);
+}
+#secret-star {
+  left: 46%;
+  top: 81%;
+  width: clamp(46px, 11cqw, 86px);
+  aspect-ratio: 1;
+  color: var(--gold);
+  background: radial-gradient(closest-side, #ffe09a77, #ef98221a 73%, transparent);
+  transition:
+    opacity 0.5s 1.5s,
+    scale 0.65s 1.5s,
+    visibility 0s 1.5s;
+}
+@starting-style {
+  #secret-star {
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.45;
+  }
+}
+#secret-star svg {
+  width: 100%;
+  filter: drop-shadow(0 0 6px #ffae16);
+  transition: transform 0.4s;
+}
+#secret-star:is(:hover, :focus-visible) svg {
+  transform: scale(1.14) rotate(15deg);
+}
+#secret-star span {
+  position: absolute;
+  top: 100%;
+  font: 400 clamp(17px, 3.7cqw, 26px)/1 var(--script);
+  text-shadow: 0 1px 4px var(--space);
+}
+.spell-link {
+  display: flex;
+  margin: 12px auto;
+  color: var(--gold);
+  font: 400 26px/1 var(--script);
+}
+.spell-link:hover {
+  color: #fff3d0;
+  text-shadow: 0 0 14px #ffb94d99;
+}
+
+/* Sobres de Refugio */
+.letters details {
+  padding: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #172443dc, #10172eaa);
+}
+.letters details summary,
+.shelf details summary {
+  font: 600 clamp(21px, 2.7vw, 29px)/1.1 var(--serif);
+  padding: 14px clamp(12px, 3vw, 26px);
+  gap: clamp(12px, 3vw, 26px);
+}
+.letters summary::-webkit-details-marker,
+.shelf summary::-webkit-details-marker {
+  display: none;
+}
+.letters summary:after,
+.shelf summary:after {
+  font: 400 26px/1 var(--serif);
+}
+.letters details[open] {
+  border-color: #e7be7888;
+}
+.envelope {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 clamp(66px, 14vw, 106px);
+  aspect-ratio: 1.75;
+  background:
+    linear-gradient(32deg, transparent 45%, #b28251 46%, transparent 47%) bottom left / 52% 66% no-repeat,
+    linear-gradient(-32deg, transparent 45%, #b28251 46%, transparent 47%) bottom right / 52% 66% no-repeat,
+    linear-gradient(150deg, #e4bf85, #fff3cd 65%, #d4a764);
+  border-radius: 3px;
+  box-shadow:
+    0 4px 12px #03041499,
+    inset 0 0 0 1px #b78c54;
+  rotate: -4deg;
+  transition: rotate 0.35s;
+}
+.letters details:nth-child(even) .envelope {
+  rotate: 3deg;
+}
+.envelope:before,
+.envelope:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 9%, 50% 68%, 0 9%);
+  background: linear-gradient(170deg, #fff0ca, #d6ab6f);
+  transform-origin: top;
+}
+.envelope:before {
+  background: #8a4d27aa;
+  top: 3px;
+}
+.envelope:after {
+  transition: transform 0.45s;
+}
+.letters details[open] .envelope {
+  rotate: 0deg;
+}
+.letters details[open] .envelope:after {
+  transform: perspective(120px) rotateX(104deg);
+}
+.wax {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.8em;
+  aspect-ratio: 1;
+  font: 600 clamp(10px, 1.7vw, 14px)/1 var(--serif);
+  background: radial-gradient(ellipse at 56% 66%, #bf3826, #79162a 60%, #dd6540 72%, #6d1620);
+  border-radius: 48% 54% 46% 55% / 53% 45% 57% 48%;
+  box-shadow:
+    inset 1px 2px 2px #ffba7b80,
+    inset -1px -2px 3px #370512,
+    1px 3px 5px #42200e88;
+  color: #ffe7a7;
+  text-shadow: 0 1px 1px #54101a;
+}
+.wax:before {
+  content: '';
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  border: 1px solid #ffac7eab;
+  box-shadow:
+    inset 1px 1px 2px #590c0e,
+    0 1px 1px #560815;
+}
+.wax i {
+  font-size: 0.62em;
+}
+.envelope .wax {
+  top: 9%;
+}
+.stationery {
+  position: relative;
+  color: #392438;
+  background:
+    radial-gradient(ellipse at top, #fff6dc, transparent 80%),
+    linear-gradient(111deg, #d7b780, #f8e8bf 18%, #f8ebce 77%, #e4c690);
+  outline: 1px solid #a062365e;
+  outline-offset: -8px;
+  padding: clamp(24px, 4vw, 42px);
+  border-radius: 4px 4px 10px 10px;
+  box-shadow: 0 10px 26px #02061955;
+  font: 600 clamp(21px, 2.2vw, 26px)/1.36 var(--serif);
+  text-wrap: pretty;
+}
+.stationery em {
+  display: block;
+  color: #742634;
+  font: 400 31px/1.15 var(--script);
+}
+.stationery p {
+  padding: 0 0 16px;
+  color: inherit;
+}
+.letters details[open] .stationery {
+  animation: unfold 0.45s ease-out;
+}
+
+/* La biblioteca y la estrella comparten el mismo cielo. */
+.towers {
+  width: 100%;
+  aspect-ratio: 520 / 156;
+  background: url('../art/towers.svg') center bottom / contain no-repeat;
+  pointer-events: none;
+}
+.shelf details:only-child {
+  width: min(100%, 590px);
+  padding: 0 0 0 10px;
+  background:
+    linear-gradient(to right, #b88243 0, #241434 3px, #a37647 6px, #161334 8px, transparent 18px),
+    radial-gradient(ellipse at 50% 0%, #383b5a, #171a35 75%);
+  border: 1px solid #c2945aab;
+  box-shadow:
+    inset 0 0 0 5px #15172a,
+    inset 0 0 0 6px #a7804966,
+    0 8px 24px #02031555;
+  scroll-margin: 18px;
+}
+.shelf details summary {
+  padding: 22px 24px;
+  gap: 14px;
+  color: var(--gold);
+}
+.spellbook {
+  padding: 0 clamp(20px, 4vw, 36px) 10px;
+  animation: unfold 0.5s ease;
+}
+.spellbook p {
+  text-align: center;
+  font: 500 clamp(20px, 2.3vw, 24px)/1.28 var(--serif);
+  text-wrap: pretty;
+}
+.spellbook button:not(.spell-link) {
+  width: 100%;
+  justify-content: start;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-size: clamp(14px, 2vw, 16px);
+}
+.spellbook button svg {
+  color: var(--gold);
+}
+.spellbook button svg:last-child:not(:only-child) {
+  margin-left: auto;
+}
+.spellbook .spell-link {
+  width: 100%;
+  font-size: clamp(20px, 5vw, 26px);
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 0;
+}
+[data-scene='secret'] .heading {
+  margin-bottom: 6px;
+}
+.secret-letter {
+  max-width: 660px;
+  margin: auto auto 20px;
+}
+.secret-letter .towers {
+  margin: auto;
+  width: 94%;
+}
+.secret-letter .stationery {
+  padding-top: 49px;
+  animation: unfold 0.65s ease-out;
+}
+.secret-letter .wax {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  font-size: 22px;
+}
+.secret-letter em {
+  font-size: clamp(30px, 4vw, 38px);
+}

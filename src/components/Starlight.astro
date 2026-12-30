@@ -1,0 +1,42 @@
+---
+import {icon} from '../utils/ui'
+// Alternating shoe prints follow a crescent around the sun, in map coordinates.
+const steps = Array.from({length: 16}, (_, i) => {
+  const angle = (-110 - i * 9) * Math.PI / 180
+  const side = i % 2 ? -1 : 1
+  const radius = 207 + side * 14
+  return {
+    x: 504 + radius * Math.cos(angle),
+    y: 502 + (radius + 57) * Math.sin(angle),
+    rotation: angle * 180 / Math.PI + side * 9,
+    side,
+  }
+})
+const sparks = Array.from({length: 108}, (_, i) => {
+  const radius = 38 * Math.sqrt(i + 1)
+  return {x: 500 + radius * Math.cos(i * 2.4), y: 500 + radius * Math.sin(i * 2.4)}
+})
+---
+<button id="lumos" aria-pressed="false" aria-controls="trail secret-star" title="Lumos · Iluminar el mapa">
+  <Fragment set:html={icon('WandSparkles', 20)} /><span>Lumos</span>
+</button>
+<svg id="trail" viewBox="0 0 1000 1000" aria-hidden="true" fill="#ffe5a7">
+  <defs>
+    <g id="boot">
+      <path d="M-7 3C-6-2-10-4-8-11Q-6-18 1-17Q7-16 7-8Q8-4 4 3Z" />
+      <path d="M-7 7H4L5 12Q4 17-1 17Q-7 17-7 13Z"/>
+    </g>
+    <path id="glint" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8"/>
+  </defs>
+  {sparks.map(({x,y},i) => <use class="mote" href="#glint" transform={`translate(${x} ${y}) scale(${i%4===0?1:0.48})`} style={`--delay:${(i%19)*32}ms`}/>)}
+  {steps.map(({x,y,rotation,side},i) => <use class="step" href="#boot" transform={`translate(${x} ${y}) rotate(${rotation}) scale(${side} 1)`} style={`--delay:${100+i*95}ms`}/>)}
+</svg>
+<button hidden id="secret-star" data-go="secret" aria-label="Abrir la estrella escondida" title="Una carta para Solecito">
+  <svg viewBox="-40 -40 80 80" fill="none" aria-hidden="true">
+    <circle r="28" stroke="#ffdc92" stroke-dasharray="1 5" stroke-width="2"/>
+    <ellipse rx="37" ry="12" stroke="#ffda84" transform="rotate(-35)" />
+    <path d="M0-25Q2-3 19 0Q2 2 0 25Q-2 3-19 0Q-2-2 0-25" fill="#fff9d8" stroke="#ffdc83" />
+    <circle cx="28" cy="-21" r="3" fill="#fff7ba"/>
+  </svg>
+  <span aria-hidden="true">Ábreme</span>
+</button>

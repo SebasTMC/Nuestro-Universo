@@ -230,6 +230,10 @@ export const reflections = [
       'Porque estás presente.\n\nEstás para mí cuando me siento triste y cuando estoy feliz. Cuando tuve temitas complicados, estuviste. Y al día de hoy sigues aquí.\n\nEso siempre te lo voy a agradecer.',
   },
 ]
+export const hiddenLetter = {
+  text: 'Yo nunca recibí mi carta de Hogwarts, pero un día llegaste tú a pedirme unas guías de la escuela y, sin saberlo, ahí comenzó una de las cosas más mágicas que me han pasado.',
+  closing: 'Siempre, Solecito.',
+}
 export const refugio = [
   [
     'Gracias por estar en mi vida',

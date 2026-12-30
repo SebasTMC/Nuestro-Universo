@@ -86,6 +86,18 @@ export function initMap() {
   get('#plus').onclick = () => zoom(0.2)
   get('#minus').onclick = () => zoom(-0.2)
   get('#center').onclick = center
+  const wand = get<HTMLButtonElement>('#lumos')
+  const star = get<HTMLButtonElement>('#secret-star')
+  function illuminate(on = true) {
+    if (on) center()
+    space.classList.toggle('lit', on)
+    star.hidden = !on
+    wand.ariaPressed = String(on)
+    wand.title = on ? 'Nox · Apagar el hechizo' : 'Lumos · Iluminar el mapa'
+    get('span', wand).textContent = on ? 'Nox' : 'Lumos'
+    if (on) atlas.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' })
+  }
+  wand.onclick = () => illuminate(star.hidden)
   let drag: { x: number; y: number; ox: number; oy: number } | undefined
   let moved = false
   atlas.onpointerdown = (e) => {
@@ -165,5 +177,5 @@ export function initMap() {
   window.addEventListener('pagehide', (e) => {
     if (!e.persisted) gl?.destroy()
   })
-  return { pause, focus, restore, center }
+  return { pause, focus, restore, center, illuminate }
 }

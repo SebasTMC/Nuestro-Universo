@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 156">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#ffdd88" stop-opacity=".7"/>
+      <stop offset=".56" stop-color="#e88864" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#84649b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x2=".18" y2="1">
+      <stop stop-color="#fff6cb"/><stop offset="1" stop-color="#e99859"/>
+    </linearGradient>
+    <linearGradient id="wall">
+      <stop stop-color="#1a1b38"/><stop offset=".72" stop-color="#393154"/><stop offset="1" stop-color="#8b5651"/>
+    </linearGradient>
+    <linearGradient id="ink">
+      <stop stop-color="#0c1229" stop-opacity="0"/><stop offset=".25" stop-color="#0c1229"/>
+      <stop offset=".75" stop-color="#0c1229"/><stop offset="1" stop-color="#0c1229" stop-opacity="0"/>
+    </linearGradient>
+    <path id="star" d="M0-6Q.45-.45 5 0Q.45.45 0 6Q-.45.45-5 0Q-.45-.45 0-6" fill="#fff1b2"/>
+    <path id="pane" d="M0 0V-5Q1-9 2-5V0Z" fill="#ffcf74" stroke="none"/>
+    <g id="tower" stroke-width=".8" stroke="#dfa96e" stroke-linejoin="round">
+      <path fill="url(#wall)" d="M-10 0V-54L-12-58H12L10-54V0Z"/>
+      <path fill="#131731" d="M-15-58Q-7-64 0-102Q7-64 15-58Z"/>
+      <path fill="none" d="M0-111V-99M-11-54H11M-10-28H10M-10-26H10M-4-60L0-90L5-60"/>
+      <circle cy="-107" r="1.5" fill="#ffcd6d"/>
+      <use xlink:href="#pane" x="-6" y="-39"/>
+      <use xlink:href="#pane" x="0" y="-39"/>
+      <use xlink:href="#pane" x="5" y="-39"/>
+      <use xlink:href="#pane" x="-4" y="-13"/>
+      <use xlink:href="#pane" x="3" y="-13"/>
+    </g>
+    <g id="pines" fill="#0e142e">
+      <path id="pine" d="M0-47L-5-28L-2-30L-9-16L-5-18L-13-4L-2-7V1H2V-7L13-4L5-18L9-16L2-30L5-28Z"/>
+      <use xlink:href="#pine" transform="translate(11 5) scale(.75)"/>
+      <use xlink:href="#pine" transform="translate(23 3) scale(.57)"/>
+      <use xlink:href="#pine" transform="translate(-12 2) scale(.54)"/>
+    </g>
+    <g id="night">
+      <path stroke="#edc184" stroke-width=".7" opacity=".55" fill="none" d="M8 96Q104 118 211 32M28 117Q158 15 266 52" stroke-dasharray="1 4"/>
+      <use xlink:href="#star" transform="translate(80 85) scale(1.2)"/>
+      <use xlink:href="#star" transform="translate(124 62) scale(.6)"/>
+      <use xlink:href="#star" transform="translate(152 34)"/>
+      <use xlink:href="#star" transform="translate(112 97) scale(.46)"/>
+      <path fill="none" stroke="#f7da99" stroke-width="2" stroke-linecap="round" d="M90 52h0M68 58h0M136 89h0M182 63h0M118 29h0M201 22h0M172 76h0M98 72h0M54 97h0M143 54h0"/>
+    </g>
+  </defs>
+  <ellipse cx="260" cy="85" rx="225" ry="88" fill="url(#sky)"/>
+  <circle cx="262" cy="88" r="64" fill="url(#moon)"/>
+  <g stroke="#efc78c" fill="none">
+    <circle cx="262" cy="88" r="70" opacity=".7" stroke-width=".65"/>
+    <circle cx="262" cy="88" r="76" stroke-dasharray="1 6" stroke-width="1.7"/>
+  </g>
+  <use xlink:href="#night"/>
+  <use xlink:href="#night" transform="translate(520 -9) scale(-1 1)"/>
+  <path fill="#665071" opacity=".5" d="M40 135L113 90L141 111L179 78L219 110L265 73L306 103L389 66L478 133Z"/>
+  <path fill="#313154" d="M66 143L149 102L175 118L215 80L290 127L347 82L380 104L401 95L461 143Z"/>
+  <g fill="#121631" stroke="#e9ad69" stroke-width=".8">
+    <path d="M151 139L183 120V103L194 87L205 103V116L219 93L235 88V68L246 52L255 63L269 51L284 78L309 88L349 100V125L375 141Z"/>
+    <path d="M170 141V110H210V141Z M177 131V117Q184 107 191 117V131Z M196 132V117Q201 111 206 117V133Z" fill-rule="evenodd"/>
+    <path d="M301 130V89L324 64L349 89V131Z"/>
+    <path d="M324 66V51L338 55L324 58" fill="#efae62"/>
+  </g>
+  <use xlink:href="#tower" transform="translate(190 129) scale(.55)"/>
+  <use xlink:href="#tower" transform="translate(222 128) scale(.88)"/>
+  <use xlink:href="#tower" transform="translate(246 125) scale(1.15 1.07)"/>
+  <use xlink:href="#tower" transform="translate(295 130) scale(.85)"/>
+  <use xlink:href="#tower" transform="translate(344 136) scale(.66)"/>
+  <use xlink:href="#tower" transform="translate(277 132) scale(.63)"/>
+  <use xlink:href="#tower" transform="translate(207 133) scale(.49)"/>
+  <use xlink:href="#star" transform="translate(246 9) scale(1.4)"/>
+  <g fill="#111632" stroke="#dca269" stroke-width=".9">
+    <path d="M226 133V107H321V135M220 107L234 89H310L325 107Z"/>
+    <path d="M241 133V104L260 83L279 104V133Z"/>
+    <path d="M252 133V116Q260 99 268 116V133Z" fill="url(#moon)"/>
+    <circle cx="260" cy="100" r="4" fill="#e9b273"/>
+    <path d="M260 96V104M256 100H264" stroke="#3c2632"/>
+  </g>
+  <g stroke="#ffd575" stroke-width="2.8" stroke-dasharray="2.5 3">
+    <path d="M283 115H317M283 120H312M230 115H239M230 120H239M317 88H335M317 93H335"/>
+  </g>
+  <path fill="url(#ink)" d="M0 150L57 127L93 124L126 136L194 126L258 130L309 121L390 136L443 112L520 151L520 156H0Z"/>
+  <use xlink:href="#pines" transform="translate(104 138) scale(1.2)"/>
+  <use xlink:href="#pines" transform="translate(148 137) scale(.72)"/>
+  <use xlink:href="#pines" transform="translate(383 143) scale(-1.15 1.05)"/>
+  <use xlink:href="#pines" transform="translate(427 134) scale(-1.25 1.2)"/>
+  <path d="M63 150Q164 145 260 151T458 150M260 128Q282 131 260 134T260 140T250 149" fill="none" stroke="#eca76c" stroke-width=".9"/>
+</svg>
