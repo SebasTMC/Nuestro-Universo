@@ -12,7 +12,7 @@ import stats from '../data/stats.json'
 import { art, identity } from '../config/site'
 import { get, read, save, esc, icon, btn, type Icon } from '../utils/ui'
 import { picture } from './memories'
-import { announce, content, visuals } from '../utils/runtime'
+import { announce, content, ready, visuals } from '../utils/runtime'
 import { gsap } from 'gsap'
 import { reduced } from '../utils/ui'
 
@@ -157,17 +157,47 @@ export function refuge() {
     '</div>'
 }
 export function forTovi() {
-  const notes = reflections.map(
-    ({ question, answer }, i) => `
-    <li>
-      <div class="note-number" aria-hidden="true">0${i + 1}</div>
-      <div>
-        <h3>${esc(question || 'Reflexión ' + (i + 1))}</h3>
-        ${answer ? `<p>${esc(answer)}</p>` : '<div class="blank-lines" aria-hidden="true"></div>'}
+  const main = content()
+  const notes = reflections.map(({ title, question, answer, photo }, i) => {
+    const label = `<span class="note-title"><span class="note-number" aria-hidden="true">0${i + 1}</span>${esc(title)}</span>
+      <span class="note-question">${esc(question)}</span>`
+    if (!answer) return `<li><h3>${label}</h3><div class="blank-lines" aria-hidden="true"></div></li>`
+    const paragraphs = answer
+      .split('\n\n')
+      .map((p) => `<p>${esc(p)}</p>`)
+      .join('')
+    return `<li>
+      <h3><button type="button" aria-expanded="${i === 0}" aria-controls="answer-${i}">
+        ${label}${icon('ChevronRight', 22)}
+      </button></h3>
+      <div class="note-paper" id="answer-${i}" ${i === 0 ? '' : 'hidden'}>
+        <div>${paragraphs}</div>
+        ${photo ? `<div class="note-photo" data-photo="${esc(photo)}" hidden></div>` : ''}
+        <div class="note-signature">${esc(identity.friend)} ${icon('Sun', 23)}</div>
       </div>
-    </li>`,
-  )
-  content().innerHTML = `<ol class="reflections">${notes.join('')}</ol>`
+    </li>`
+  })
+  main.innerHTML = `<ol class="reflections">${notes.join('')}</ol>`
+  ready.then(() => {
+    for (const frame of main.querySelectorAll<HTMLElement>('.note-photo')) {
+      const memory = visuals().find((item) => item.id === frame.dataset.photo)
+      if (!memory) continue
+      frame.innerHTML = picture(memory, true) + icon('Heart', 16)
+      get('img', frame).onerror = () => {
+        frame.hidden = true
+      }
+      frame.hidden = false
+    }
+  })
+  for (const button of main.querySelectorAll<HTMLButtonElement>('.reflections button')) {
+    const paper = get('#' + button.getAttribute('aria-controls'), main)
+    button.onclick = () => {
+      paper.hidden = !paper.hidden
+      button.ariaExpanded = String(!paper.hidden)
+      if (!paper.hidden)
+        button.closest('li')?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' })
+    }
+  }
 }
 export function charms() {
   const symbols: Icon[] = ['Sun', 'Ticket', 'BookOpen', 'IceCreamCone', 'Star']

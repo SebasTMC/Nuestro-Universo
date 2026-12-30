@@ -32,7 +32,7 @@ Abre [la vista de desarrollo](http://127.0.0.1:4321/Nuestro-Universo/). Toca el 
 - Recuerdos con galería orbital, [mosaico numerado](https://sebastmc.github.io/Nuestro-Universo/#mosaico), filtros y presentación.
 - Armonía, pulsera, biblioteca, observatorio de 993 estrellas, siete cartas y colección local.
 - El Observatorio cuenta los días desde el primer mensaje guardado, el 18 de diciembre de 2023. El contador cambia a medianoche en Ciudad de México. Toca la fecha para volver al saludo en Génesis.
-- [En el Observatorio](https://sebastmc.github.io/Nuestro-Universo/#observatorio) puedes ver cuántas veces escribió cada persona «te amo» y «te amito» y en cuántos mensajes. [De Danna para Tovi](https://sebastmc.github.io/Nuestro-Universo/#para-tovi) reserva un espacio para sus tres reflexiones.
+- [En el Observatorio](https://sebastmc.github.io/Nuestro-Universo/#observatorio) puedes ver cuántas veces escribió cada persona «te amo» y «te amito» y en cuántos mensajes. En [De Danna para Tovi](https://sebastmc.github.io/Nuestro-Universo/#para-tovi) puedes tocar cada pregunta para leer la respuesta de Danna en forma de carta.
 - Despedida con lectura manual, secuencia temporizada y voz opcional. Horizonte reúne los deseos para 2027 y permite guardar, editar, eliminar y exportar deseos personales.
 - Modo WebGL con calidad adaptativa y alternativa completa en 2D. Las imágenes, tipografías y módulos de la aplicación se sirven desde el mismo sitio.
 

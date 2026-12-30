@@ -23,7 +23,7 @@ La introducción y la despedida usan segundos relativos. La despedida admite ava
 
 El Observatorio usa la fecha del primer saludo de `src/data/story.ts` y las cifras de `src/data/stats.json`. El número de estrellas procede de la racha validada de 993 días. Cada frase se cuenta por remitente, con las palabras completas y sin distinguir mayúsculas. Si aparece varias veces en un mensaje, se contabilizan todas las apariciones y un solo mensaje. Las variantes con letras alargadas quedan fuera del conteo. El sitio solo recibe los totales.
 
-Las tres preguntas de **De Danna para Tovi** están en `reflections` dentro de `src/data/story.ts`. Cada `answer` vacío deja dos líneas en blanco. Cuando se añade una respuesta, el sitio la muestra como texto con sus saltos de línea. La página no recoge respuestas.
+Las cartas de **De Danna para Tovi** están en `reflections` dentro de `src/data/story.ts`. Cada pregunta abre o cierra su respuesta. La primera carta aparece abierta al entrar. En `answer`, dos saltos de línea separan párrafos. Si está vacío, se muestran dos líneas en blanco. El campo opcional `photo` identifica un recuerdo por su ID en el manifiesto. Si falta la foto, se puede leer la carta completa. La página no recoge respuestas.
 
 Los deseos, el modo de visualización y los identificadores de recuerdos se guardan en `localStorage` bajo las claves `universo.wishes`, `universo.mode` y `universo.stars`. Los deseos se muestran como texto escapado. El botón de exportación genera un archivo JSON local con una URL temporal.
 

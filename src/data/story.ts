@@ -208,19 +208,26 @@ export const chapters: Chapter[] = [
 export const allStars = chapters.flatMap((c) => c.stars)
 export const reflections = [
   {
+    title: 'De la nada',
     question:
       '¿En qué momento pasaste de pensar «me cae mal» a decir «es mi mejor amigo, mi confidente»? ¿Qué pasó para que te dieras cuenta de que querías una amistad así conmigo?',
-    answer: '',
+    answer:
+      'Mmmmm… Me di cuenta cuando, de la nada, empezamos a estar juntos y a hablar diario.\n\nYa no hablábamos solo de la escuela. Nuestras pláticas se fueron haciendo más personales.',
   },
   {
+    title: 'Un gusto en común',
     question:
       'Si pudieras revivir un día o una aventura que hayamos compartido, tal y como pasó, ¿cuál elegirías y por qué?',
-    answer: '',
+    answer:
+      'Sería el concierto de Imagine Dragons, porque es un gusto que tenemos en común (algo raro, jaja).\n\nY pues… fue mi primer concierto y fue lindo que haya sido contigo.',
+    photo: '4c24ef29795bafc2989b',
   },
   {
+    title: 'Al día de hoy',
     question:
       'Ya sé que soy encantador contigo, que te doy regalos y qué sé yo… Pero, además de lo obvio, ¿por qué me amas? ¿Qué es eso que te hace decir «por esto amo a Tovi»?',
-    answer: '',
+    answer:
+      'Porque estás presente.\n\nEstás para mí cuando me siento triste y cuando estoy feliz. Cuando tuve temitas complicados, estuviste. Y al día de hoy sigues aquí.\n\nEso siempre te lo voy a agradecer.',
   },
 ]
 export const refugio = [

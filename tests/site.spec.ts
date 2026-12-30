@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import { site, base } from '../deployment.mjs'
+import { reflections } from '../src/data/story'
 import type { Media } from '../src/utils/runtime'
 
 const open = async (p: Page, id: string) => {
@@ -233,9 +234,7 @@ test('observatorio, cápsulas, pulsera y libros', async ({ page }) => {
   await page.locator('.shelf summary').click()
   await expect(page.locator('details[open] p')).toBeVisible()
 })
-test('De Danna para Tovi tiene espacio para tres reflexiones y se abre desde la portada', async ({
-  page,
-}) => {
+test('De Danna para Tovi permite leer las tres cartas desde la portada', async ({ page }) => {
   await page.goto('./')
   await page.locator('.sky-links [data-go=reflections]').click()
   await expect(page.locator('#scene-title')).toHaveText('De Danna para Tovi')
@@ -246,10 +245,34 @@ test('De Danna para Tovi tiene espacio para tres reflexiones y se abre desde la 
     'revivir',
     '¿por qué me amas?',
   ])
+  const questions = page.locator('.reflections button')
+  const letters = page.locator('.note-paper')
+  await expect(letters.first()).toBeVisible()
+  await expect(letters.nth(1)).toBeHidden()
+  await expect(letters.last()).toBeHidden()
+  await questions.first().press('Enter')
+  await expect(questions.first()).toHaveAttribute('aria-expanded', 'false')
+  await expect(letters.first()).toBeHidden()
+  for (const [i, note] of reflections.entries()) {
+    await questions.nth(i).click()
+    await expect(questions.nth(i)).toHaveAttribute('aria-expanded', 'true')
+    await expect(letters.nth(i)).toBeVisible()
+    await expect(letters.nth(i).locator('p')).toHaveText(note.answer.split('\n\n'))
+  }
+  await expect(page.locator('.note-signature')).toHaveText(['Danna', 'Danna', 'Danna'])
   await axe(page)
   await close(page)
+})
+test('El enlace directo a las cartas funciona en móvil aunque falten las fotos', async ({ page }) => {
+  await page.route('**/*/manifest.json', (r) => r.fulfill({ json: [] }))
+  await page.setViewportSize({ width: 360, height: 740 })
   await page.goto('./#para-tovi')
-  await expect(page.locator('.reflections li')).toHaveCount(3)
+  const letters = page.locator('.note-paper')
+  await expect(letters.first()).toBeVisible()
+  await page.locator('.reflections button').nth(1).press('Space')
+  await expect(letters.nth(1)).toBeVisible()
+  await expect(letters.nth(1).locator('p')).toHaveText(reflections[1].answer.split('\n\n'))
+  await expect(letters.nth(1).locator('img')).toHaveCount(0)
 })
 test('sin medios, Recuerdos ofrece volver al mapa estelar', async ({ page }) => {
   await page.route('**/*/manifest.json', (r) => r.fulfill({ json: [] }))
